@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>善良 Kindmade × 國立臺南大學 — rPET 提把水壺 DPP (Premium)</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Three.js (For Interactive 3D Bottle Rendering) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls for Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'g-deep': '#1E3D2A',
+            'g-mid': '#2D5A3D',
+            'g-soft': '#4A7C5E',
+            'g-mist': '#A8C5B0',
+            'g-tint': '#E8F2EB',
+            'amber-primary': '#C8913A',
+            'amber-light': '#F5E4C4',
+            'sand-bg': '#F4F1EB',
+            'ink-dark': '#1A1A18',
+            'ink-sub': '#4A4A46',
+            'ink-mute': '#888880',
+            'brand-bg': '#F8F5EF',
+            'forest-brand': '#355E3B',
+            'orange-warm': '#D98C4B'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    html, body {
+      height: 100%;
+      background: #F4F1EB;
+      color: #1A1A18;
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar for modern feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A8C5B0;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2D5A3D;
+    }
+
+    /* Single-Page Panels animation */
+    .panel {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      opacity: 0;
+      transform: scale(0.98) translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+      will-change: opacity, transform;
+      -webkit-overflow-scrolling: touch;
+    }
+    .panel.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: all;
+    }
+    .panel.exit {
+      opacity: 0;
+      transform: scale(1.02) translateY(-8px);
+      pointer-events: none;
+    }
+
+    /* Localization styling rules */
+    .en-content { display: none; }
+    body.lang-en .zh-content { display: none; }
+    body.lang-en .en-content { display: block; }
+    body.lang-en .en-inline { display: inline; }
+    body.lang-en .zh-inline { display: none; }
+    .en-inline { display: none; }
+    .zh-inline { display: inline; }
+
+    /* Custom range input styling */
+    input[type=range]::-webkit-slider-runnable-track {
+      background: rgba(45, 90, 61, 0.15);
+      height: 6px;
+      border-radius: 99px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      background: #2D5A3D;
+      border: 2px solid #FFFFFF;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      margin-top: -6px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-g-mist selection:text-g-deep">
+
+<div class="flex flex-col h-screen overflow-hidden">
+
+  <!-- ══════════════════════════════════════
+       TOP PREMIUM NAVIGATION
+       ══════════════════════════════════════ -->
+  <header class="flex-shrink-0 bg-sand-bg/95 backdrop-blur-md border-b border-g-deep/10 px-4 md:px-8 h-16 flex items-center justify-between relative z-50">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-primary animate-pulse"></span>
+        <h1 class="font-serif font-bold text-g-deep text-sm md:text-base tracking-wide whitespace-nowrap">
+          善良 Kindmade <span class="text-g-soft font-sans font-light text-xs ml-1 tracking-normal">
+            <span class="zh-inline">× 國立臺南大學</span><span class="en-inline">× National University of Tainan</span>
+          </span>
+        </h1>
+      </div>
+      <span class="hidden lg:inline text-xs text-ink-mute font-light border-l border-ink-mute/25 pl-3">
+        <span class="zh-inline">數位產品履歷</span>
+        <span class="en-inline">Digital Product Passport</span>
+      </span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1 overflow-x-auto max-w-full no-scrollbar px-2" role="tablist" aria-label="Passport Sections">
+      <button class="nav-tab active flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white bg-g-deep transition-all duration-200" data-panel="home" role="tab" aria-selected="true" aria-controls="panel-home">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="zh-content">首頁</span><span class="en-content">Home</span>
+      </button>
+      <button class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-ink-sub hover:bg-g-tint hover:text-g-deep transition-all duration-200" data-panel="journey" role="tab" aria-selected="false" aria-controls="panel-journey">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="zh-content">旅程</span><span class="en-content">Journey</span>
+      </button>
+      <button class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-ink-sub hover:bg-g-tint hover:text-g-deep transition-all duration-200" data-panel="data" role="tab" aria-selected="false" aria-controls="panel-data">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="zh-content">碳數</span><span class="en-content">Stats</span>
+      </button>
+      <button class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-ink-sub hover:bg-g-tint hover:text-g-deep transition-all duration-200" data-panel="care" role="tab" aria-selected="false" aria-controls="panel-care">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span class="zh-content">保養</span><span class="en-content">Care</span>
+      </button>
+      <button class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-ink-sub hover:bg-g-tint hover:text-g-deep transition-all duration-200" data-panel="esg" role="tab" aria-selected="false" aria-controls="panel-esg">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span class="zh-content">ESG</span><span class="en-content">ESG</span>
+      </button>
+      <button class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-ink-sub hover:bg-g-tint hover:text-g-deep transition-all duration-200" data-panel="quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" /></svg>
+        <span class="zh-content">問答</span><span class="en-content">Quiz</span>
+      </button>
+      <button class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-ink-sub hover:bg-g-tint hover:text-g-deep transition-all duration-200" data-panel="about" role="tab" aria-selected="false" aria-controls="panel-about">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span class="zh-content">關於</span><span class="en-content">About</span>
+      </button>
+    </nav>
+
+    <!-- Language Selector Pill -->
+    <div class="flex-shrink-0 flex items-center gap-2">
+      <div class="border border-g-mid/40 rounded-full flex overflow-hidden p-0.5 bg-g-deep/5 text-[10px] md:text-xs font-semibold">
+        <button id="btn-zh" class="px-2.5 py-1 rounded-full transition-all duration-200 text-g-deep active-lang bg-white shadow-sm" onclick="setLang('zh')">中</button>
+        <button id="btn-en" class="px-2.5 py-1 rounded-full transition-all duration-200 text-ink-mute" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       MAIN PASSPORT VIEW STAGE
+       ══════════════════════════════════════ -->
+  <main class="flex-1 relative overflow-hidden bg-sand-bg">
+
+    <!-- ── PANEL 1: PREMIUM HOME ── -->
+    <div class="panel active" id="panel-home" role="tabpanel">
+      <div class="max-w-6xl mx-auto px-4 md:px-8 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-full">
+        
+        <!-- Left Column: 3D Studio & Color Customizer -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full aspect-[4/5] max-w-[360px] md:max-w-[400px] bg-gradient-to-b from-g-tint/40 to-g-tint/10 rounded-3xl p-4 border border-g-mist/30 shadow-lg flex flex-col justify-between overflow-hidden group">
+            
+            <div class="absolute top-4 left-4 z-10 flex flex-col gap-2">
+              <span class="px-2.5 py-1 bg-g-deep text-white text-[10px] uppercase tracking-wider font-semibold rounded-md shadow-sm">
+                <span class="zh-inline">動態 3D 模型</span><span class="en-inline">Live 3D Model</span>
+              </span>
+              <span class="px-2.5 py-1 bg-white/85 text-ink-dark text-[10px] font-medium rounded-md shadow-sm backdrop-blur-sm border border-black/5">
+                <span class="zh-inline">♻️ 100% 再生極透 PET</span>
+                <span class="en-inline">♻️ 100% Recycled Crystal PET</span>
+              </span>
+            </div>
+
+            <div class="absolute inset-x-0 bottom-16 text-center pointer-events-none z-10 opacity-70 group-hover:opacity-100 transition-opacity">
+              <span class="text-[11px] text-g-deep/60 bg-white/70 px-3 py-1 rounded-full backdrop-blur-sm shadow-sm font-light">
+                <span class="zh-inline">🖱️ 拖曳可 360° 旋轉、滾輪可縮放</span>
+                <span class="en-inline">🖱️ Drag to rotate, scroll to zoom</span>
+              </span>
+            </div>
+
+            <!-- Three.js Canvas container -->
+            <div id="canvas-3d-wrapper" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-g-deep/5 shadow-md z-10 flex items-center gap-3">
+              <span class="text-[10px] font-bold text-g-deep tracking-wider uppercase whitespace-nowrap">
+                <span class="zh-inline">配色</span><span class="en-inline">Color</span>
+              </span>
+              <div class="flex items-center gap-2">
+                <!-- Peach Orange Style (NUTN Logo) -->
+                <button onclick="changeBottleColor('#F3A96C')" class="w-5 h-5 rounded-full bg-[#F3A96C] ring-2 ring-offset-2 ring-[#F3A96C] transition-transform duration-200 color-btn" aria-label="Peach Orange"></button>
+                <!-- Obsidian Black Style (Kindmade Logo) -->
+                <button onclick="changeBottleColor('#262626')" class="w-5 h-5 rounded-full bg-[#262626] hover:scale-110 transition-transform duration-200 color-btn" aria-label="Obsidian Black"></button>
+                <!-- Forest Green Style (Kindmade Logo) -->
+                <button onclick="changeBottleColor('#2D5A3D')" class="w-5 h-5 rounded-full bg-[#2D5A3D] hover:scale-110 transition-transform duration-200 color-btn" aria-label="Forest Green"></button>
+                <!-- Ocean Blue Style (NUTN Logo) -->
+                <button onclick="changeBottleColor('#203A60')" class="w-5 h-5 rounded-full bg-[#203A60] hover:scale-110 transition-transform duration-200 color-btn" aria-label="Ocean Blue"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Branding & Digital Story -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-g-tint border border-g-mist/40 text-g-deep text-xs font-semibold tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-primary"></span>
+            <span>rPET Handle Bottle DPP v2.0</span>
+          </div>
+
+          <h1 class="font-serif font-bold text-g-deep text-3xl md:text-5xl leading-tight">
+            <span class="zh-content">這不只是一份贈品<br><span class="text-amber-primary">這是一趟重生的旅程</span></span>
+            <span class="en-content">More Than a Gift —<br><span class="text-amber-primary">A Journey of Rebirth</span></span>
+          </h1>
+
+          <p class="text-ink-sub text-sm md:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+            <span class="zh-content block text-left">
+              這不僅是一份獻給您的專屬禮遇，更是一份深切的綠色承諾。您手中的提把水壺，是由 100% 回收再製的 rPET 塑料重生而來。我們攜手中山大學碳排中心，以科學、透明、零漂綠的數位履歷，為您記錄每滴資源重生的意義。<br><br>
+              這是 <strong class="text-forest-brand font-bold border-b-2 border-amber-primary/45 pb-1 inline-block">國立臺南大學</strong> 誠摯發出的邀請，期盼與您攜手共創永續的綠色未來。
+            </span>
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 md:gap-4 max-w-md mx-auto lg:mx-0 pt-2 text-left">
+            <div class="bg-white/60 p-3 rounded-xl border border-g-deep/5">
+              <span class="text-xs text-ink-mute block"><span class="zh-inline">原料再生</span><span class="en-inline">Recycled</span></span>
+              <span class="font-serif text-lg md:text-xl font-bold text-g-deep">100%</span>
+            </div>
+            <div class="bg-white/60 p-3 rounded-xl border border-g-deep/5">
+              <span class="text-xs text-ink-mute block"><span class="zh-inline">節省能源</span><span class="en-inline">Energy Saved</span></span>
+              <span class="font-serif text-lg md:text-xl font-bold text-g-deep">~79%</span>
+            </div>
+            <div class="bg-white/60 p-3 rounded-xl border border-g-deep/5">
+              <span class="text-xs text-ink-mute block"><span class="zh-inline">庇護裝配</span><span class="en-inline">Social Impact</span></span>
+              <span class="font-serif text-lg md:text-xl font-bold text-amber-primary">Yes</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-4">
+            <button onclick="goPanel('journey')" class="px-5 py-3 bg-g-deep text-white font-medium text-xs md:text-sm rounded-xl hover:bg-g-mid shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2">
+              <span class="zh-content">探索瓶子前世今生</span><span class="en-content">Explore Bottle's Origin</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+            <button onclick="goPanel('data')" class="px-5 py-3 bg-white border border-g-deep/15 text-g-deep font-semibold text-xs md:text-sm rounded-xl hover:bg-g-tint/40 transition-all duration-200">
+              <span class="zh-content">使用減碳計算機</span><span class="en-content">Calculate Savings</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PANEL 2: DETAILED JOURNEY ── -->
+    <div class="panel" id="panel-journey" role="tabpanel">
+      <div class="max-w-4xl mx-auto px-4 md:px-8 py-12">
+        <div class="text-center space-y-2 mb-12">
+          <span class="text-xs text-amber-primary font-bold uppercase tracking-widest block">
+            <span class="zh-inline">循環旅程故事</span><span class="en-inline">Circular Lifecycle Story</span>
+          </span>
+          <h2 class="font-serif font-bold text-g-deep text-3xl md:text-4xl">
+            <span class="zh-inline">看見一隻瓶子的轉世法典</span><span class="en-inline">The Transmigration of a Bottle</span>
+          </h2>
+          <div class="w-12 h-1 bg-amber-primary mx-auto rounded-full my-3"></div>
+          <div class="text-ink-sub text-sm max-w-xl mx-auto">
+            <p class="zh-content">垃圾，只是放錯地方的資源。<br>點擊以下製程階段，了解您的水壺經歷了哪些淨化洗禮與低碳淬鍊：</p>
+            <p class="en-content">Waste is just resource out of place. Click below to inspect how your beautiful water bottle was purified and reborn step-by-step:</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 md:grid-cols-5 gap-2 mb-8 bg-g-tint/60 p-2 rounded-2xl border border-g-mist/20 shadow-sm text-center">
+          <button onclick="selectJourneyStep(1)" class="journey-btn active-journey p-2.5 rounded-xl font-semibold text-xs transition-all duration-200 flex flex-col items-center gap-1.5" id="j-step-1">
+            <span class="w-6 h-6 rounded-full bg-g-deep text-white flex items-center justify-center font-bold text-xs">1</span>
+            <span class="zh-content">採集與篩選</span><span class="en-content">1. Collect & Sort</span>
+          </button>
+          <button onclick="selectJourneyStep(2)" class="journey-btn p-2.5 rounded-xl font-medium text-xs text-ink-sub hover:bg-white/40 transition-all duration-200 flex flex-col items-center gap-1.5" id="j-step-2">
+            <span class="w-6 h-6 rounded-full bg-g-mist text-g-deep flex items-center justify-center font-bold text-xs">2</span>
+            <span class="zh-content">極致淨化</span><span class="en-content">2. Purification</span>
+          </button>
+          <button onclick="selectJourneyStep(3)" class="journey-btn p-2.5 rounded-xl font-medium text-xs text-ink-sub hover:bg-white/40 transition-all duration-200 flex flex-col items-center gap-1.5" id="j-step-3">
+            <span class="w-6 h-6 rounded-full bg-g-mist text-g-deep flex items-center justify-center font-bold text-xs">3</span>
+            <span class="zh-content">物理破碎</span><span class="en-content">3. Flaking</span>
+          </button>
+          <button onclick="selectJourneyStep(4)" class="journey-btn p-2.5 rounded-xl font-medium text-xs text-ink-sub hover:bg-white/40 transition-all duration-200 flex flex-col items-center gap-1.5" id="j-step-4">
+            <span class="w-6 h-6 rounded-full bg-g-mist text-g-deep flex items-center justify-center font-bold text-xs">4</span>
+            <span class="zh-content">熔融造粒</span><span class="en-content">4. Pelletizing</span>
+          </button>
+          <button onclick="selectJourneyStep(5)" class="journey-btn p-2.5 rounded-xl font-medium text-xs text-ink-sub hover:bg-white/40 transition-all duration-200 flex flex-col items-center gap-1.5" id="j-step-5">
+            <span class="w-6 h-6 rounded-full bg-g-mist text-g-deep flex items-center justify-center font-bold text-xs">5</span>
+            <span class="zh-content">抽絲編織</span><span class="en-content">5. Rebirth Spin</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-g-deep/5 shadow-md min-h-[280px] relative overflow-hidden transition-all duration-300">
+          <div class="absolute -right-12 -bottom-12 opacity-5 pointer-events-none">
+            <svg class="w-64 h-64 text-g-deep" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+          </div>
+          <div id="journey-card-content" class="space-y-4"></div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-g-deep text-white p-5 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-2xl flex-shrink-0">🌎</div>
+            <div>
+              <p class="text-xs text-g-mist font-light">
+                <span class="zh-inline">全球塑料現狀</span><span class="en-inline">Global Plastic Status</span>
+              </p>
+              <h4 class="font-serif font-bold text-sm md:text-base mt-0.5">
+                <span class="zh-inline">每年高達 4 億噸塑料垃圾生成</span>
+                <span class="en-inline">Over 400 million tonnes generated yearly</span>
+              </h4>
+            </div>
+          </div>
+          <div class="bg-amber-light text-[#7a5520] p-5 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/50 flex items-center justify-center text-2xl flex-shrink-0">🌱</div>
+            <div>
+              <p class="text-xs text-[#9d7237] font-medium">
+                <span class="zh-inline">本產品減碳貢獻</span><span class="en-inline">Our Carbon Advantage</span>
+              </p>
+              <h4 class="font-serif font-bold text-sm md:text-base mt-0.5">
+                <span class="zh-inline">與原生料相比，節省將近 79% 製造能耗</span>
+                <span class="en-inline">Saves nearly 79% energy vs. virgin PET</span>
+              </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL 3: REAL-TIME CARBON SAVINGS CALCULATOR ── -->
+    <div class="panel" id="panel-data" role="tabpanel">
+      <div class="max-w-4xl mx-auto px-4 md:px-8 py-12">
+        <div class="text-center space-y-2 mb-10">
+          <span class="text-xs text-amber-primary font-bold uppercase tracking-widest block">
+            <span class="zh-inline">碳足跡即時估算</span><span class="en-inline">Live Footprint Estimator</span>
+          </span>
+          <h2 class="font-serif font-bold text-g-deep text-3xl md:text-4xl">
+            <span class="zh-inline">您的「綠色日常」實踐計算機</span><span class="en-inline">Your Green Footprint Impact</span>
+          </h2>
+          <div class="w-12 h-1 bg-amber-primary mx-auto rounded-full my-3"></div>
+          <div class="text-ink-sub text-sm max-w-xl mx-auto">
+            <p class="zh-content">調整您每週預計使用此水壺的天數及壽命，系統將自動比對原生 PET 計算出您為地球省下的碳排！</p>
+            <p class="en-content">Adjust your intended usage frequency and witness the single-use plastic bottles avoided and carbon kept out of our air!</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-3xl border border-g-deep/5 shadow-md space-y-8">
+            <h3 class="font-serif font-semibold text-g-deep text-lg flex items-center gap-2">
+              <span>⚙️</span>
+              <span class="zh-inline">設定您的日常習慣</span><span class="en-inline">Adjust Your Lifestyle</span>
+            </h3>
+
+            <div class="space-y-3">
+              <div class="flex justify-between items-baseline">
+                <label class="text-sm font-semibold text-ink-dark">
+                  <span class="zh-inline">每週預計使用頻率</span><span class="en-inline">Weekly Usage Frequency</span>
+                </label>
+                <span class="text-xs text-g-mid bg-g-tint px-2.5 py-1 rounded-full font-bold">
+                  <span id="val-days">5</span> 
+                  <span class="zh-inline">天 / 週</span><span class="en-inline">days / wk</span>
+                </span>
+              </div>
+              <input type="range" id="input-days" min="1" max="7" value="5" class="w-full cursor-pointer accent-g-mid" oninput="updateCalculator()">
+              <p class="text-[11px] text-ink-mute">
+                <span class="zh-inline">以每天外出飲用約 1.2 瓶單次性寶特瓶（600ml）水量為估算標準。</span>
+                <span class="en-inline">Calculated based on avoiding an average of 1.2 single-use 600ml plastic bottles daily.</span>
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex justify-between items-baseline">
+                <label class="text-sm font-semibold text-ink-dark">
+                  <span class="zh-inline">預計永續使用時間</span><span class="en-inline">Usage Lifespan Goal</span>
+                </label>
+                <span class="text-xs text-g-mid bg-g-tint px-2.5 py-1 rounded-full font-bold">
+                  <span id="val-months">12</span> 
+                  <span class="zh-inline">個月</span><span class="en-inline">months</span>
+                </span>
+              </div>
+              <input type="range" id="input-months" min="1" max="36" value="12" class="w-full cursor-pointer accent-g-mid" oninput="updateCalculator()">
+              <p class="text-[11px] text-ink-mute">
+                <span class="zh-inline">珍惜器物、長久陪伴，是實踐零廢棄（Zero Waste）最極致的方式。</span>
+                <span class="en-inline">Keeping your items for longer lifespans is the most effective approach to sustainable zero waste.</span>
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-g-mist/20 flex items-center gap-3">
+              <span class="text-xs text-[#9d7237] bg-amber-light px-2 py-0.5 rounded font-bold">CO₂ LCA</span>
+              <p class="text-[11px] text-ink-mute">
+                <span class="zh-inline">本運算係數經由<strong>國立中山大學碳排放管理中心</strong>進行生命週期盤查所得，數據客觀透明。</span>
+                <span class="en-inline">Our LCA emission reduction coefficients are mathematically verified by the carbon tracking expert group at NSYSU.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-g-deep text-white p-6 md:p-8 rounded-3xl shadow-xl space-y-6 flex flex-col justify-between self-stretch">
+            <h3 class="font-serif font-bold text-white text-lg border-b border-white/10 pb-3 flex items-center justify-between">
+              <span class="zh-inline">綠色足跡成效</span><span class="en-inline">Your Eco Impact</span>
+              <span class="text-g-mist text-xs font-light">LCA Report</span>
+            </h3>
+
+            <div class="space-y-5">
+              <div>
+                <span class="text-[11px] text-g-mist tracking-widest block uppercase font-medium">
+                  <span class="zh-inline">減少一次性瓶廢棄</span><span class="en-inline">Single-Use Bottles Saved</span>
+                </span>
+                <p class="font-serif text-3xl font-bold text-amber-primary mt-1">
+                  <span id="res-bottles">312</span> <span class="text-sm font-sans font-light text-white"><span class="zh-inline">支</span><span class="en-inline">bottles</span></span>
+                </p>
+              </div>
+
+              <div>
+                <span class="text-[11px] text-g-mist tracking-widest block uppercase font-medium">
+                  <span class="zh-inline">溫室氣體減排量</span><span class="en-inline">Carbon Footprint Saved</span>
+                </span>
+                <p class="font-serif text-3xl font-bold text-white mt-1">
+                  <span id="res-carbon">24.9</span> <span class="text-sm font-sans font-light text-g-mist">kg CO₂e</span>
+                </p>
+              </div>
+
+              <div class="bg-white/10 p-4 rounded-2xl space-y-2">
+                <span class="text-[10px] text-g-mist font-bold uppercase tracking-wider block">
+                  <span class="zh-inline">等同的生態效益</span><span class="en-inline">Equivalent Ecological Offset</span>
+                </span>
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">🌳</span>
+                  <p class="text-xs leading-relaxed">
+                    <span class="zh-inline">等同一棵樹吸收 <strong id="res-tree" class="text-amber-light text-sm">828</strong> 天的二氧化碳總量。</span>
+                    <span class="en-inline">Equivalent to an active tree absorbing CO₂ for <strong id="res-tree-en" class="text-amber-light text-sm">828</strong> days.</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[10px] text-g-mist/60 pt-4 text-center leading-normal">
+              <span class="zh-inline">※ 每支 PET 寶特瓶以 600ml 規算。碳抵換公式根據台灣環境部造林吸碳標準換算。</span>
+              <span class="en-inline">※ Derived using the standard conversion factor where 1 tree absorbs 22kg CO₂ annually.</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL 4: CARE GUIDE ── -->
+    <div class="panel" id="panel-care" role="tabpanel">
+      <div class="max-w-5xl mx-auto px-4 md:px-8 py-12 space-y-10">
+        
+        <div class="text-center space-y-2 mb-12">
+          <span class="text-xs text-amber-primary font-bold uppercase tracking-widest block">
+            <span class="zh-inline">如何照護</span><span class="en-inline">Care Guide</span>
+          </span>
+          <h2 class="font-serif font-bold text-g-deep text-3xl md:text-4xl">
+            <span class="zh-inline">來自水壺的小小請託</span><span class="en-inline">A Letter From Your Water Bottle</span>
+          </h2>
+          <div class="w-12 h-1 bg-amber-primary mx-auto rounded-full my-3"></div>
+          <p class="text-ink-sub text-sm max-w-xl mx-auto leading-relaxed">
+            <span class="zh-inline">嗨！我是你的 rPET 提把水壺。在成為現在的模樣之前，我曾經是許多被回收的寶特瓶。經過清洗、再製與設計後，我獲得了新的生命，陪伴你上課、上班、旅行與運動。為了讓我能陪你更久，有幾件小事想請你幫忙……</span>
+            <span class="en-inline">Hi! I am your rPET handle water bottle. Before becoming who I am today, I was once many recycled bottles. After washing, remanufacturing, and design, I was given a new life. To stay with you longer, here are a few small things I'd like to ask...</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Card 1: Warm liquids -->
+          <div class="bg-[#FCFAF6] rounded-[20px] p-6 shadow-sm hover:shadow-md border border-g-deep/5 flex items-center gap-6 hover:-translate-y-0.5 transition-all duration-300">
+            <div class="w-20 h-20 bg-[#F2EDE4] rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-10 h-10 stroke-[#2D5A3D]" fill="none" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4a2 2 0 00-2 2v8a3.5 3.5 0 104 0V6a2 2 0 00-2-2z" />
+                <circle cx="12" cy="15.5" r="1.5" fill="#2D5A3D" />
+                <line x1="16" y1="7" x2="18" y2="7" stroke-linecap="round" />
+                <line x1="16" y1="9.5" x2="18" y2="9.5" stroke-linecap="round" />
+                <line x1="16" y1="12" x2="18" y2="12" stroke-linecap="round" />
+                <path d="M8 20.5c1.5 0 2-1 3.5-1s2 1 3.5 1" stroke-linecap="round" />
+                <path d="M9 22c1 0 1.5-0.5 2.5-0.5s1.5 0.5 2.5 0.5" stroke-linecap="round" opacity="0.6" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-serif font-bold text-g-deep text-lg">
+                <span class="zh-inline">請注入常溫或溫冷飲</span>
+                <span class="en-inline">Optimal Cold/Warm Liquids Only</span>
+              </h3>
+              <p class="text-ink-sub text-xs md:text-sm leading-relaxed">
+                <span class="zh-inline">我的瓶身原料不適於微波、高溫水煮或烤箱。請避免將我塞滿沸水以免材質形變，保持常溫及溫冷飲最適。</span>
+                <span class="en-inline">My food-grade rPET frame is optimized for refreshing warm or cold drinks. Keep me far from high heat settings.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Gentle washing -->
+          <div class="bg-[#FCFAF6] rounded-[20px] p-6 shadow-sm hover:shadow-md border border-g-deep/5 flex items-center gap-6 hover:-translate-y-0.5 transition-all duration-300">
+            <div class="w-20 h-20 bg-[#F2EDE4] rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-10 h-10 stroke-[#2D5A3D]" fill="none" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="5" y="8" width="14" height="10" rx="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="8" cy="11" r="0.75" fill="#2D5A3D" />
+                <circle cx="11" cy="15" r="0.75" fill="#2D5A3D" />
+                <circle cx="15" cy="12" r="0.75" fill="#2D5A3D" />
+                <circle cx="6" cy="4" r="1.2" />
+                <circle cx="17" cy="4" r="2.2" />
+                <circle cx="3" cy="10" r="1.5" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-serif font-bold text-g-deep text-lg">
+                <span class="zh-inline">中性清潔劑與軟毛刷洗</span>
+                <span class="en-inline">Mild Soap & Gentle Washing</span>
+              </h3>
+              <p class="text-ink-sub text-xs md:text-sm leading-relaxed">
+                <span class="zh-inline">使用非腐蝕性的天然清洗劑及海綿、軟刷清洗我的腹腔，請勿使用粗糙鋼刷防止刮痕污漬沉積。</span>
+                <span class="en-inline">Clean my interior using organic, non-corrosive liquids and soft sponges. Steel scrubs could scratch my plastic layout.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: UV protection -->
+          <div class="bg-[#FCFAF6] rounded-[20px] p-6 shadow-sm hover:shadow-md border border-g-deep/5 flex items-center gap-6 hover:-translate-y-0.5 transition-all duration-300">
+            <div class="w-20 h-20 bg-[#F2EDE4] rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-10 h-10 stroke-[#2D5A3D]" fill="none" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4.5" />
+                <line x1="12" y1="2" x2="12" y2="4" stroke-linecap="round" />
+                <line x1="12" y1="20" x2="12" y2="22" stroke-linecap="round" />
+                <line x1="2" y1="12" x2="4" y2="12" stroke-linecap="round" />
+                <line x1="20" y1="12" x2="22" y2="12" stroke-linecap="round" />
+                <line x1="5" y1="5" x2="6.5" y2="6.5" stroke-linecap="round" />
+                <line x1="17.5" y1="17.5" x2="19" y2="19" stroke-linecap="round" />
+                <line x1="5" y1="19" x2="6.5" y2="17.5" stroke-linecap="round" />
+                <line x1="17.5" y1="6.5" x2="19" y2="5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-serif font-bold text-g-deep text-lg">
+                <span class="zh-inline">避免直曬強烈烈日</span>
+                <span class="en-inline">Avoid Harsh Direct Sunlight</span>
+              </h3>
+              <p class="text-ink-sub text-xs md:text-sm leading-relaxed">
+                <span class="zh-inline">陽光紫外線是加速任何塑膠材質老化的重要原因。當在室外停放時，將我存放在背包內或陰暗處吧。</span>
+                <span class="en-inline">Prolonged solar ultraviolet exposure weakens plastic polymers. Keep me inside your backpack when resting in active daylight.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Cradle to cradle loop -->
+          <div class="bg-[#FCFAF6] rounded-[20px] p-6 shadow-sm hover:shadow-md border border-g-deep/5 flex items-center gap-6 hover:-translate-y-0.5 transition-all duration-300">
+            <div class="w-20 h-20 bg-[#F2EDE4] rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-10 h-10 stroke-[#2D5A3D]" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M12 3l4 3.5-4 3.5m0-3.5H7.5a4 4 0 00-4 4v2M19.5 9.5a4 4 0 01.5 2v2m-3.5 4l3.5 4 3.5-4m-3.5 4v-4.5M16 19.5H8.5a4 4 0 01-4-4V13" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-serif font-bold text-g-deep text-lg">
+                <span class="zh-inline">當我們的緣分走到終點時</span>
+                <span class="en-inline">When our partnership ends</span>
+              </h3>
+              <p class="text-ink-sub text-xs md:text-sm leading-relaxed">
+                <span class="zh-inline">如果未來有一天我因歲月累積無法繼續服務您，請將我送往正確的 PET 資源回收區。我將能夠重熔再生，再次出發。</span>
+                <span class="en-inline">If my lifespan eventually reaches its end, please deposit me into proper recycling bins. I will melt into next-gen resources!</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Faded Sage-Green Paper Quote Banner matching image_53ecc6.jpg -->
+        <div class="bg-gradient-to-r from-[#E2EAE4] to-[#EAEFEA] rounded-2xl p-6 border border-g-mist/25 flex items-center gap-8 relative overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+          <div class="flex-shrink-0">
+            <svg class="w-20 h-20 text-g-mid opacity-95" fill="currentColor" viewBox="0 0 100 100">
+              <path d="M20,80 Q40,60 70,40" fill="none" stroke="#2D5A3D" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M35,70 Q23,58 31,52 Q40,63 35,70" />
+              <path d="M42,65 Q35,48 45,46 Q49,58 42,65" />
+              <path d="M52,58 Q47,41 56,39 Q59,51 52,58" />
+              <path d="M62,50 Q60,33 69,32 Q71,44 62,50" />
+              <path d="M30,73 Q35,85 41,81 Q36,69 30,73" />
+              <path d="M40,67 Q49,77 54,71 Q46,61 40,67" />
+              <path d="M50,59 Q61,67 66,61 Q56,53 50,59" />
+              <path d="M60,51 Q73,56 76,49 Q66,44 60,51" />
+            </svg>
+          </div>
+          <div class="flex-1 space-y-1">
+            <p class="font-serif italic text-g-deep text-sm md:text-base leading-relaxed tracking-wide">
+              <span class="text-xl font-bold text-g-mid font-sans mr-2">“</span>
+              <span class="zh-inline">每一件器物多陪伴您一天，這個世界便能少一分天然石油資源的提煉。</span>
+              <span class="en-inline">Every extra day an object accompanies you, our world avoids refining an extra ounce of crude fossil oil.</span>
+              <span class="text-xl font-bold text-g-mid font-sans ml-2">”</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PANEL 5: ESG COMMITMENT ── -->
+    <div class="panel" id="panel-esg" role="tabpanel">
+      <div class="max-w-4xl mx-auto px-4 md:px-8 py-12">
+        <div class="text-center space-y-2 mb-12">
+          <span class="text-xs text-amber-primary font-bold uppercase tracking-widest block">
+            <span class="zh-inline">企業與學界承諾</span><span class="en-inline">Our Dual Alignment</span>
+          </span>
+          <h2 class="font-serif font-bold text-g-deep text-3xl md:text-4xl">
+            <span class="zh-inline">三大永續支柱：E · S · G</span><span class="en-inline">The Three Pillars of ESG</span>
+          </h2>
+          <div class="w-12 h-1 bg-amber-primary mx-auto rounded-full my-3"></div>
+          <div class="text-ink-sub text-sm max-w-xl mx-auto">
+            <p class="zh-content">「善良 Kindmade」不只開發低碳物品，更堅持實踐社會公平。<br>點擊探索本產品對應的 ESG 關鍵行動：</p>
+            <p class="en-content">"Kindmade" believes objects should stand for true social values. Explore our real ESG strategies behind this design:</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-g-deep/5 shadow-sm overflow-hidden transition-colors duration-200" id="accordion-env">
+            <button onclick="toggleAccordion('env')" class="w-full flex items-center justify-between p-5 md:p-6 text-left focus:outline-none hover:bg-g-tint/20 transition-all duration-200">
+              <div class="flex items-center gap-4">
+                <span class="w-10 h-10 rounded-xl bg-g-tint text-g-deep font-serif font-bold text-base flex items-center justify-center">E</span>
+                <div>
+                  <span class="text-[10px] tracking-wider text-ink-mute uppercase block">
+                    <span class="zh-inline">環境影響力</span><span class="en-inline">Environmental</span>
+                  </span>
+                  <h3 class="font-serif font-semibold text-g-deep text-base md:text-lg">
+                    <span class="zh-inline">大地的遺憾，轉化為您手中的溫暖</span>
+                    <span class="en-inline">Transforming environmental burdens into utility</span>
+                  </h3>
+                </div>
+              </div>
+              <svg id="arrow-env" class="w-5 h-5 text-g-soft transition-transform duration-300 transform rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="content-env" class="px-5 md:px-6 pb-6 text-ink-sub text-xs md:text-sm leading-relaxed space-y-3">
+              <p>
+                <span class="zh-inline">我們將海邊垃圾、城市廢棄物中透明乾淨的 PET 寶特瓶進行採集分揀。以往，這些寶特瓶在垃圾堆填區將耗費 450 年以上才能降解，或者在焚化爐中釋放劇毒氣體。</span>
+                <span class="en-inline">We capture clean transparent PET waste from urban streams and ocean-bound corridors. Without circular interventions, these plastics would require over 450 years to degrade in landfills.</span>
+              </p>
+              <p class="text-g-mid font-medium">
+                <span class="zh-inline">💡 產品優勢：這款水壺提帶與杯套在完成使用週期後，仍可百分之百重新投入回收熔煉管道，達成閉環零垃圾境界。</span>
+                <span class="en-inline">💡 Circularity Advantage: This bottle's composite materials can be entirely reintroduced into polymer extraction streams, finalizing a zero-trash economy loop.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-g-deep/5 shadow-sm overflow-hidden transition-colors duration-200" id="accordion-soc">
+            <button onclick="toggleAccordion('soc')" class="w-full flex items-center justify-between p-5 md:p-6 text-left focus:outline-none hover:bg-g-tint/20 transition-all duration-200">
+              <div class="flex items-center gap-4">
+                <span class="w-10 h-10 rounded-xl bg-amber-light text-[#7a5520] font-serif font-bold text-base flex items-center justify-center">S</span>
+                <div>
+                  <span class="text-[10px] tracking-wider text-[#9d7237] uppercase block">
+                    <span class="zh-inline">社會影響力</span><span class="en-inline">Social Impact</span>
+                  </span>
+                  <h3 class="font-serif font-semibold text-g-deep text-base md:text-lg">
+                    <span class="zh-inline">庇護裝配加工，讓每一道打磨蘊含生命微光</span>
+                    <span class="en-inline">Empowering local sheltered workshops</span>
+                  </h3>
+                </div>
+              </div>
+              <svg id="arrow-soc" class="w-5 h-5 text-g-soft transition-transform duration-300 transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="content-soc" class="px-5 md:px-6 pb-6 text-ink-sub text-xs md:text-sm leading-relaxed space-y-3 hidden">
+              <p>
+                <span class="zh-inline">每一件「善良」水壺提套與配件的加工與最終包裝，均委託給在地的身心障礙庇護工場及弱勢家庭夥伴。對他們而言，這份工作不僅保障了基本收入與技能養成，更是融入、回饋社會並建立自信的重要途徑。</span>
+                <span class="en-inline">Every detailed assembly step of our custom rPET sleeve is coordinated through sheltered labor channels in Taiwan. This offers inclusive wage security, dignified skill acquisitions, and an empowering path toward autonomy.</span>
+              </p>
+              <p class="text-[#7a5520] font-medium">
+                <span class="zh-inline">💚 溫度承諾：您手中的完美水壺，融入了裝配夥伴專注誠摯的心跳與靈巧指尖。</span>
+                <span class="en-inline">💚 Compassionate Labor: The pristine precision of your bottle contains hours of dedicated, meticulous work by our social-support groups.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-g-deep/5 shadow-sm overflow-hidden transition-colors duration-200" id="accordion-gov">
+            <button onclick="toggleAccordion('gov')" class="w-full flex items-center justify-between p-5 md:p-6 text-left focus:outline-none hover:bg-g-tint/20 transition-all duration-200">
+              <div class="flex items-center gap-4">
+                <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-900 font-serif font-bold text-base flex items-center justify-center">G</span>
+                <div>
+                  <span class="text-[10px] tracking-wider text-blue-800 uppercase block">
+                    <span class="zh-inline">科學與透明度</span><span class="en-inline">Governance</span>
+                  </span>
+                  <h3 class="font-serif font-semibold text-g-deep text-base md:text-lg">
+                    <span class="zh-inline">杜絕漂綠，提供可科學驗證的環境認證</span>
+                    <span class="en-inline">Combating Greenwashing with Science</span>
+                  </h3>
+                </div>
+              </div>
+              <svg id="arrow-gov" class="w-5 h-5 text-g-soft transition-transform duration-300 transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="content-gov" class="px-5 md:px-6 pb-6 text-ink-sub text-xs md:text-sm leading-relaxed space-y-3 hidden">
+              <p>
+                <span class="zh-inline">我們深明當前市場有許多不誠實的漂綠行為（Greenwashing）。因此，這份數位產品履歷將產品鏈所有流程透明公開。每組生產履歷、出廠溯源序號皆具有區塊鏈或科學認證保障。</span>
+                <span class="en-inline">We explicitly distance ourselves from opaque, unverified marketing. This Digital Product Passport (DPP) relies on scientifically sound calculations, backed by certified manufacturing steps.</span>
+              </p>
+              <p class="text-blue-900 font-medium">
+                <span class="zh-inline">🔬 數據來源：與國立中山大學碳排管理中心、國際 SCS Global Services 攜手進行第三方嚴謹檢驗。</span>
+                <span class="en-inline">🔬 Verification Partner: Scientifically integrated with academic LCA research and third-party certified testing.</span>
+              </p>
+            </div>
+          </div>
+        </div> <!-- Closes space-y-4 -->
+      </div> <!-- Closes max-w-4xl -->
+    </div> <!-- Closes panel-esg -->
+
+    <!-- ── PANEL 6: ECO TRIVIA QUIZ ── -->
+    <div class="panel" id="panel-quiz" role="tabpanel">
+      <div class="max-w-xl mx-auto px-4 py-12">
+        <div class="text-center space-y-2 mb-8">
+          <span class="text-xs text-amber-primary font-bold uppercase tracking-widest block">
+            <span class="zh-inline">大腦與環境激盪</span><span class="en-inline">Brain vs Planet</span>
+          </span>
+          <h2 class="font-serif font-bold text-g-deep text-3xl">
+            <span class="zh-inline">永續知識小測驗</span><span class="en-inline">Sustainability Quiz</span>
+          </h2>
+          <p class="text-ink-sub text-xs">
+            <span class="zh-inline">快來測試看看您的環保 IQ！連續答對 3 題挑戰，方可解鎖「臺南大學專屬綠色數位徽章」：</span>
+            <span class="en-inline">Test your Circular Economy IQ! Answer 3 consecutive questions correctly to unlock the National University of Tainan Eco-badge:</span>
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-g-deep/5 shadow-lg relative overflow-hidden">
+          
+          <div id="quiz-question-box" class="space-y-6">
+            <div class="flex justify-between items-center text-xs text-ink-mute font-bold uppercase tracking-widest">
+              <span>
+                <span class="zh-inline">第 <span id="quiz-num-zh">1</span> 題，共 3 題</span>
+                <span class="en-inline">Question <span id="quiz-num">1</span> of 3</span>
+              </span>
+              <span id="quiz-timer" class="text-orange-warm">
+                <span class="zh-inline">永續日常考驗</span><span class="en-inline">Time for Fun!</span>
+              </span>
+            </div>
+
+            <h3 id="quiz-question-text" class="font-serif font-semibold text-g-deep text-base md:text-lg leading-relaxed font-medium"></h3>
+            <div id="quiz-options-box" class="space-y-2.5"></div>
+          </div>
+
+          <!-- SUCCESS STATE (Only 3/3 Correct) -->
+          <div id="quiz-result-box" class="hidden text-center py-6 space-y-5">
+            <div class="w-24 h-24 mx-auto bg-g-tint text-5xl flex items-center justify-center rounded-full shadow-inner animate-bounce">
+              🏅
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-serif font-bold text-g-deep text-2xl">
+                <span class="zh-inline">恭喜挑戰成功！</span><span class="en-inline">Congratulations!</span>
+              </h4>
+              <p class="text-ink-sub text-sm">
+                <span class="zh-inline">您連續答對 3 題，成功解鎖「南大永續推廣大使」數位認證！</span>
+                <span class="en-inline">You answered all 3 correctly to earn the "NUTN Sustainable Ambassador" title!</span>
+              </p>
+            </div>
+
+            <div class="mx-auto max-w-xs p-4 rounded-2xl bg-gradient-to-br from-g-deep to-g-mid text-white border border-g-mist/20 shadow-md">
+              <div class="text-[10px] tracking-widest uppercase opacity-75">
+                <span class="zh-inline">官方驗證永續大使</span><span class="en-inline">Verified Ambassador</span>
+              </div>
+              <div class="font-serif text-lg font-bold my-1">NUTN × Kindmade</div>
+              <div class="text-xs text-g-mist font-light">
+                <span class="zh-inline">認證代碼：NUTN-DPP-2026-GREEN</span>
+                <span class="en-inline">Token: NUTN-DPP-2026-GREEN</span>
+              </div>
+            </div>
+
+            <button onclick="resetQuiz()" class="px-5 py-2.5 bg-g-deep text-white font-semibold text-xs rounded-xl hover:bg-g-mid transition-all duration-200">
+              <span class="zh-inline">重新挑戰</span><span class="en-inline">Try Again</span>
+            </button>
+          </div>
+
+          <!-- FAILURE STATE (Less than 3/3 Correct) -->
+          <div id="quiz-failed-box" class="hidden text-center py-6 space-y-5">
+            <div class="w-24 h-24 mx-auto bg-red-50 text-red-500 text-5xl flex items-center justify-center rounded-full shadow-inner">
+              🔒
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-serif font-bold text-red-700 text-2xl">
+                <span class="zh-inline">挑戰未成功</span><span class="en-inline">Challenge Failed</span>
+              </h4>
+              <p class="text-ink-sub text-sm">
+                <span class="zh-inline">太可惜了！需要連續答對 3 題才能解鎖認證徽章。</span>
+                <span class="en-inline">You must answer all 3 questions correctly to unlock the Eco-badge!</span>
+              </p>
+              <p class="text-xs text-amber-primary font-semibold mt-2 bg-amber-light/30 py-1.5 px-4 rounded-full inline-block">
+                <span class="zh-inline">您的成績：答對 <span id="failed-score">0</span> 題</span>
+                <span class="en-inline">Your Score: <span id="failed-score-en">0</span> / 3 Correct</span>
+              </p>
+            </div>
+
+            <button onclick="resetQuiz()" class="px-6 py-3 bg-g-deep text-white font-bold text-xs rounded-xl hover:bg-g-mid transition-all duration-200 shadow-md">
+              <span class="zh-inline">重新溫習並挑戰</span><span class="en-inline">Review & Try Again</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL 7: ABOUT PANEL ── -->
+    <div class="panel" id="panel-about" role="tabpanel">
+      <div class="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-16 space-y-16">
+        
+        <!-- Part A: Brand Manifesto Intro -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border-b border-forest-brand/10 pb-12">
+          
+          <!-- Philosophy Statement & Main Title -->
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-[10px] text-orange-warm font-bold uppercase tracking-widest block">
+              <span class="zh-inline">關於善良的哲學</span><span class="en-inline">Our Core Belief</span>
+            </span>
+            <h2 class="font-serif font-bold text-[#355E3B] text-3xl md:text-4xl lg:text-5xl leading-tight">
+              <span class="zh-inline">善良Kindmade</span>
+              <span class="en-inline">Kindness Is More Than a Name.</span>
+            </h2>
+            <div class="w-20 h-[1.5px] bg-orange-warm"></div>
+            
+            <p class="font-serif italic text-ink-sub text-base md:text-lg leading-relaxed pt-2">
+              <span class="zh-inline">「把善意，做成產品；把理念，落實於行動。」</span>
+              <span class="en-inline">"Turning silent good intentions into everyday objects; transforming circular economy into a scientifically trackable path."</span>
+            </p>
+          </div>
+
+          <!-- Narrative Brand Body -->
+          <div class="lg:col-span-6 space-y-6 text-ink-sub text-sm md:text-base leading-relaxed font-light pt-2 lg:pt-8">
+            <p>
+              <span class="zh-inline">「善良 Kindmade」品牌創立於台灣，背後凝聚了吉而好企業超過 <strong>45 年</strong>的卓越設計與產業研發底蘊。我們相信，真正的環保不是廉價的綠色宣傳，而是材料生命周期的深度重組、工藝美學的提煉、以及對社會弱勢族群的包容關懷。</span>
+              <span class="en-inline">"Kindmade" is a sustainable lifestyle curator, backed by over <strong>45 years</strong> of design excellence from Ji-Er-Hao. We believe circular sustainability is not simply choosing green textiles — it is a deep redesign of material lifecycles, industrial aesthetics, and localized social integrity.</span>
+            </p>
+            <p>
+              <span class="zh-inline">與中山大學碳排放研究中心的攜手合作，是我們將科學驗證與永續理念融合的最佳證明。我們絕不妥協於形式上的漂綠，堅持只提供可追溯、可量化的高端環保數位履歷。</span>
+              <span class="en-inline">Our partnership with National University of Tainan serves as the ultimate validation of combining physical environmental science with tactile utility. Together, we establish an open and verifiable green narrative for our collective future.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Part B: Core Capabilities Redesign (Aesop/Patagonia Editorial Grid) -->
+        <div class="space-y-8">
+          <div class="text-center md:text-left space-y-2">
+            <span class="text-[10px] text-orange-warm font-bold uppercase tracking-widest block">
+              <span class="zh-inline">專業與價值整合能力</span><span class="en-inline">Our Strategic Focus</span>
+            </span>
+            <h3 class="font-serif font-bold text-forest-brand text-2xl md:text-3xl">
+              <span class="zh-inline">核心服務能力矩陣</span><span class="en-inline">Core Capabilities Matrix</span>
+            </h3>
+            <p class="text-ink-mute text-xs md:text-sm max-w-xl font-light">
+              <span class="zh-inline">我們將冰冷的材料與永續指標，編織成兼具環境責任與品牌表述的溫慢日常提案。</span>
+              <span class="en-inline">Integrating raw sustainability metrics into refined brand narratives that deliver commercial utility:</span>
+            </p>
+          </div>
+
+          <!-- 3-Column Grid of High-End Capability Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Card 1: Product Planning -->
+            <div class="bg-[#F8F5EF] border border-forest-brand/10 rounded-2xl p-6 md:p-8 flex flex-col justify-between hover:border-orange-warm/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-white border border-forest-brand/10 flex items-center justify-center text-forest-brand shadow-sm group-hover:border-orange-warm/20 transition-all">
+                  <!-- Custom Connection/Planning Outline SVG -->
+                  <svg class="w-6 h-6 stroke-orange-warm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a3 3 0 000-5.44l-3-1.35a3 3 0 00-4 0l-3 1.35a3 3 0 000 5.44m10-5.44V12a3 3 0 00-3-3H9a3 3 0 00-3 3v1.28m12-5.44V5.25A2.25 2.25 0 0015.75 3H8.25A2.25 2.25 0 006 5.25V7.84" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5">
+                  <span class="text-[10px] uppercase font-bold tracking-widest text-orange-warm block">
+                    <span class="zh-inline">01 / 企業理念 VS 永續禮品怎麼連結?</span>
+                    <span class="en-inline">01 / Connecting Values & Gifting</span>
+                  </span>
+                  <h4 class="font-serif font-bold text-forest-brand text-lg group-hover:text-g-mid transition-colors">
+                    <span class="zh-inline">產品企劃＆永續脈絡整合</span>
+                    <span class="en-inline">Product Strategy & Context Integration</span>
+                  </h4>
+                  <p class="text-xs text-ink-mute font-medium leading-relaxed italic">
+                    <span class="zh-inline">「我們協助企業從『為何要做這份禮』出發」</span>
+                    <span class="en-inline">"Understanding the fundamental purpose of why you gift."</span>
+                  </p>
+                </div>
+                <div class="text-xs text-ink-sub leading-relaxed font-light space-y-2">
+                  <p>
+                    <span class="zh-inline">理清品牌目的、溝通對象與實用場景，並針對永續核心脈絡進行產品提案與概念設計：</span>
+                    <span class="en-inline">Defining objectives, audiences, and functional settings to generate tailored product proposals aligned with your sustainable values:</span>
+                  </p>
+                  <p class="border-l-2 border-orange-warm/30 pl-2 text-[11px] text-ink-mute space-y-1">
+                    • <span class="zh-inline">從核心價值與活動主題出發，提供ESG敘事選品建議</span>
+                      <span class="en-inline">Bespoke selections reflecting deep ESG active campaign themes</span><br>
+                    • <span class="zh-inline">整合材質、調性與受眾，提出具策略與實踐性的方案</span>
+                      <span class="en-inline">Strategic blueprints balancing material assets with target audiences</span><br>
+                    • <span class="zh-inline">協助整理產品訴求與功能，讓每份贈禮都說得了故事</span>
+                      <span class="en-inline">Narrative alignment ensuring every crafted gift conveys a purposeful story</span>
+                  </p>
+                </div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-forest-brand/5 flex items-center justify-between text-[10px] text-ink-mute font-semibold tracking-wider">
+                <span><span class="zh-inline">創意概念企劃</span><span class="en-inline">CONCEPT PLANNING</span></span>
+                <span class="text-orange-warm"><span class="zh-inline">策略導向</span><span class="en-inline">STRATEGY FIRST</span></span>
+              </div>
+            </div>
+
+            <!-- Card 2: Materials -->
+            <div class="bg-[#F8F5EF] border border-forest-brand/10 rounded-2xl p-6 md:p-8 flex flex-col justify-between hover:border-orange-warm/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-white border border-forest-brand/10 flex items-center justify-center text-forest-brand shadow-sm group-hover:border-orange-warm/20 transition-all">
+                  <!-- Custom Material Loop Outline SVG -->
+                  <svg class="w-6 h-6 stroke-orange-warm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5">
+                  <span class="text-[10px] uppercase font-bold tracking-widest text-orange-warm block">
+                    <span class="zh-inline">02 / 這個產品符合永續嗎 ?</span>
+                    <span class="en-inline">02 / Is This Truly Sustainable?</span>
+                  </span>
+                  <h4 class="font-serif font-bold text-forest-brand text-lg group-hover:text-g-mid transition-colors">
+                    <span class="zh-inline">多樣永續材質開發及選用</span>
+                    <span class="en-inline">Diverse Material Development & Sourcing</span>
+                  </h4>
+                  <p class="text-xs text-ink-mute font-medium leading-relaxed italic">
+                    <span class="zh-inline">「永續 ≠ 萬能公式，每步選擇都在回應不同議題」</span>
+                    <span class="en-inline">"Sustainability has no generic template; choices matter."</span>
+                  </p>
+                </div>
+                <div class="text-xs text-ink-sub leading-relaxed font-light space-y-2">
+                  <p>
+                    <span class="zh-inline">善良品牌整合了六大類永續材質，協助你從現況出發，找到真正適合的永續研發方向：</span>
+                    <span class="en-inline">Integrating six distinct classes of upcycled and bio-composites to discover your optimal material pipeline:</span>
+                  </p>
+                  <p class="border-l-2 border-orange-warm/30 pl-2 text-[11px] text-ink-mute space-y-1">
+                    • <span class="zh-inline">提供天然再生、回收再製、高效複材等材質選用建議</span>
+                      <span class="en-inline">Sourcing natural bio-based, PCR upcycled, and high-performance composites</span><br>
+                    • <span class="zh-inline">附溯源資料與標章文件（如 FSC、GRS、rPET 等）</span>
+                      <span class="en-inline">Full material traceability reports including GRS, FSC, and rPET certifications</span>
+                  </p>
+                </div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-forest-brand/5 flex items-center justify-between text-[10px] text-ink-mute font-semibold tracking-wider">
+                <span><span class="zh-inline">永續材質工藝</span><span class="en-inline">MATERIAL R&D</span></span>
+                <span class="text-orange-warm"><span class="zh-inline">原料合規驗證</span><span class="en-inline">VERIFIED RAW</span></span>
+              </div>
+            </div>
+
+            <!-- Card 3: Custom Design -->
+            <div class="bg-[#F8F5EF] border border-forest-brand/10 rounded-2xl p-6 md:p-8 flex flex-col justify-between hover:border-orange-warm/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-white border border-forest-brand/10 flex items-center justify-center text-forest-brand shadow-sm group-hover:border-orange-warm/20 transition-all">
+                  <!-- Custom Art Palette/Identity Outline SVG -->
+                  <svg class="w-6 h-6 stroke-orange-warm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.01-1.25a15.998 15.998 0 011.622-3.388m4.56 0a15.998 15.998 0 001.622 3.388m-1.622-3.388a15.998 15.998 0 00-3.388-1.62" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5">
+                  <span class="text-[10px] uppercase font-bold tracking-widest text-orange-warm block">
+                    <span class="zh-inline">03 / 我想要又實用又美觀的禮贈品!</span>
+                    <span class="en-inline">03 / Refined Aesthetics Meets Utility</span>
+                  </span>
+                  <h4 class="font-serif font-bold text-forest-brand text-lg group-hover:text-g-mid transition-colors">
+                    <span class="zh-inline">品牌視覺導入&客製設計</span>
+                    <span class="en-inline">Brand Identity & Bespoke Design</span>
+                  </h4>
+                  <p class="text-xs text-ink-mute font-medium leading-relaxed italic">
+                    <span class="zh-inline">「不只產品實體，更協助品牌在每個細節上發聲」</span>
+                    <span class="en-inline">"Letting your voice be heard clearly through every custom tactile point."</span>
+                  </p>
+                </div>
+                <div class="text-xs text-ink-sub leading-relaxed font-light space-y-2">
+                  <p>
+                    <span class="zh-inline">兼顧美感與日常實用，提升受贈者的品牌情感認同：</span>
+                    <span class="en-inline">Infusing modern brand aesthetics into highly utilized daily objects:</span>
+                  </p>
+                  <p class="border-l-2 border-orange-warm/30 pl-2 text-[11px] text-ink-mute space-y-1">
+                    • <span class="zh-inline">提供客製包裝設計，結合識別、主題與禮品功能</span>
+                      <span class="en-inline">Custom packaging weaving graphic assets with product functionalities</span><br>
+                    • <span class="zh-inline">品牌語言導入設計物件，讓禮品成為品牌延伸載體</span>
+                      <span class="en-inline">Transforming physical products into active physical touchpoints of your brand</span><br>
+                    • <span class="zh-inline">專為「實用 × 品牌價值」雙軸開發，提升日常使用率</span>
+                      <span class="en-inline">Dual focus on routine utility and corporate identity to maximize lifecycle</span><br>
+                    • <span class="zh-inline">可依預算與對象，靈活搭配內容物與製作方式</span>
+                      <span class="en-inline">Flexible structural content adjustments designed for budgetary scales</span>
+                  </p>
+                </div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-forest-brand/5 flex items-center justify-between text-[10px] text-ink-mute font-semibold tracking-wider">
+                <span><span class="zh-inline">工業美學設計</span><span class="en-inline">INDUSTRIAL DESIGN</span></span>
+                <span class="text-orange-warm"><span class="zh-inline">品牌語意轉譯</span><span class="en-inline">Visual Semantics</span></span>
+              </div>
+            </div>
+
+            <!-- Card 4: Manufacturing -->
+            <div class="bg-[#F8F5EF] border border-forest-brand/10 rounded-2xl p-6 md:p-8 flex flex-col justify-between hover:border-orange-warm/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-white border border-forest-brand/10 flex items-center justify-center text-forest-brand shadow-sm group-hover:border-orange-warm/20 transition-all">
+                  <!-- Custom Factory/Gear Quality Outline SVG -->
+                  <svg class="w-6 h-6 stroke-orange-warm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93l.398.17c.4.171.865.11 1.21-.15l.729-.548a1.1 1.1 0 011.456.12l.773.773a1.1 1.1 0 01.12 1.456l-.547.729c-.26.345-.32.81-.15 1.21l.17.399c.166.395.506.71.93.78l.894.15c.542.09.94.56.94 1.11v1.094c0 .55-.398 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.93.78l-.17.399c-.17.4-.11.865.15 1.21l.548.729a1.1 1.1 0 01-.12 1.456l-.773.773a1.1 1.1 0 01-1.456.12l-.729-.547c-.345-.26-.81-.32-1.21-.15l-.399.17c-.395.166-.71.506-.78.93l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.149-.894c-.07-.424-.383-.764-.78-.93l-.399-.17c-.4-.17-.865-.11-1.21.15l-.729.548a1.1 1.1 0 01-1.456-.12l-.773-.773a1.1 1.1 0 01-.12-1.456l.547-.729c.26-.345.32-.81.15-1.21l-.17-.399c-.166-.395-.506-.71-.93-.78l-.894-.15a1.1 1.1 0 01-.94-1.11v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.764-.383.93-.78l.17-.399c.17-.4.11-.865-.15-1.21l-.548-.729a1.1 1.1 0 01.12-1.456l.773-.773a1.1 1.1 0 011.456-.12l.729.547c.345.26.81.32 1.21.15l.399-.17c.395-.166.71-.506.78-.93l.15-.894z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5">
+                  <span class="text-[10px] uppercase font-bold tracking-widest text-orange-warm block">
+                    <span class="zh-inline">04 / 善良怎麼能做到這麼多?</span>
+                    <span class="en-inline">04 / Trustworthy Manufacturing Scope</span>
+                  </span>
+                  <h4 class="font-serif font-bold text-forest-brand text-lg group-hover:text-g-mid transition-colors">
+                    <span class="zh-inline">安心製作流程</span>
+                    <span class="en-inline">Reliable Manufacturing Process</span>
+                  </h4>
+                  <p class="text-xs text-ink-mute font-medium leading-relaxed italic">
+                    <span class="zh-inline">「基於45年產業經驗，提供完整可靠的製造支援」</span>
+                    <span class="en-inline">"Backed by 45 years of industrial and structural engineering."</span>
+                  </p>
+                </div>
+                <div class="text-xs text-ink-sub leading-relaxed font-light space-y-2">
+                  <p>
+                    <span class="zh-inline">從企劃到交付，為企業採購流程提供最專業的一條龍安全保障：</span>
+                    <span class="en-inline">Comprehensive manufacturing security minimizing corporate supply risks:</span>
+                  </p>
+                  <p class="border-l-2 border-orange-warm/30 pl-2 text-[11px] text-ink-mute space-y-1">
+                    • <span class="zh-inline">提供從企劃、材質、結構、打樣到製作的一條龍服務</span>
+                      <span class="en-inline">Turnkey services spanning ideation, sampling, to ultimate production</span><br>
+                    • <span class="zh-inline">熟悉企業採購，支援彈性製造、客製尺寸與小量多樣</span>
+                      <span class="en-inline">Adaptable procurement systems helping low-MOQ, bespoke scaling</span><br>
+                    • <span class="zh-inline">建立 QA/QC 品管流程，確保穩定交付與品質控管</span>
+                      <span class="en-inline">Rigorous QA/QC mechanisms guaranteeing perfect batch output</span>
+                  </p>
+                </div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-forest-brand/5 flex items-center justify-between text-[10px] text-ink-mute font-semibold tracking-wider">
+                <span><span class="zh-inline">專業供應鏈</span><span class="en-inline">SUPPLY CHAIN</span></span>
+                <span class="text-orange-warm">45+ YRS EXPERTISE</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Marketing & Storytelling -->
+            <div class="bg-[#F8F5EF] border border-forest-brand/10 rounded-2xl p-6 md:p-8 flex flex-col justify-between hover:border-orange-warm/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-white border border-forest-brand/10 flex items-center justify-center text-forest-brand shadow-sm group-hover:border-orange-warm/20 transition-all">
+                  <!-- Custom Speaker/Translation Outline SVG -->
+                  <svg class="w-6 h-6 stroke-orange-warm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5">
+                  <span class="text-[10px] uppercase font-bold tracking-widest text-orange-warm block">
+                    <span class="zh-inline">05 / 怎麼讓公司的永續實踐被大家看到呢?</span>
+                    <span class="en-inline">05 / Sharing Your Circular Story</span>
+                  </span>
+                  <h4 class="font-serif font-bold text-forest-brand text-lg group-hover:text-g-mid transition-colors">
+                    <span class="zh-inline">行銷推廣&內容轉譯支援</span>
+                    <span class="en-inline">Marketing & Content Translation Support</span>
+                  </h4>
+                  <p class="text-xs text-ink-mute font-medium leading-relaxed italic">
+                    <span class="zh-inline">「將永續概念轉譯為品牌內容，讓價值被看見」</span>
+                    <span class="en-inline">"Translating raw ecological metrics into inspiring social content."</span>
+                  </p>
+                </div>
+                <div class="text-xs text-ink-sub leading-relaxed font-light space-y-2">
+                  <p>
+                    <span class="zh-inline">將永續概念轉化為清晰、易懂且可公開傳播的品牌內容，讓價值被理解與延伸：</span>
+                    <span class="en-inline">Empowering teams with ready-to-publish digital story assets to let values be seen:</span>
+                  </p>
+                  <p class="border-l-2 border-orange-warm/30 pl-2 text-[11px] text-ink-mute space-y-1">
+                    • <span class="zh-inline">協助撰寫材質說明、再生脈絡、製作故事與應用文案</span>
+                      <span class="en-inline">Authoring narrative copy covering upcycling details and materials</span><br>
+                    • <span class="zh-inline">提供用於活動手冊、官網、社群的精美媒體公開素材</span>
+                      <span class="en-inline">Providing polished assets for media, handbooks, and PR outreach</span><br>
+                    • <span class="zh-inline">讓每一份產品成為可延伸的 ESG 傳播素材與品牌資產</span>
+                      <span class="en-inline">Transforming single gifts into repeatable active communication assets</span>
+                  </p>
+                </div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-forest-brand/5 flex items-center justify-between text-[10px] text-ink-mute font-semibold tracking-wider">
+                <span><span class="zh-inline">價值內容轉譯</span><span class="en-inline">COMMUNICATION</span></span>
+                <span class="text-orange-warm"><span class="zh-inline">媒體公關支援</span><span class="en-inline">PR & MEDIA READY</span></span>
+              </div>
+            </div>
+
+            <!-- Card 6: ESG Documental Support -->
+            <div class="bg-[#F8F5EF] border border-forest-brand/10 rounded-2xl p-6 md:p-8 flex flex-col justify-between hover:border-orange-warm/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 group">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-white border border-forest-brand/10 flex items-center justify-center text-forest-brand shadow-sm group-hover:border-orange-warm/20 transition-all">
+                  <!-- Custom Document/Certified Outline SVG -->
+                  <svg class="w-6 h-6 stroke-orange-warm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5">
+                  <span class="text-[10px] uppercase font-bold tracking-widest text-orange-warm block">
+                    <span class="zh-inline">06 / 想要可以寫進ESG報告書的產品 ?</span>
+                    <span class="en-inline">06 / Products Perfect for ESG Reports</span>
+                  </span>
+                  <h4 class="font-serif font-bold text-forest-brand text-lg group-hover:text-g-mid transition-colors">
+                    <span class="zh-inline">ESG報告內容與說明資料支援</span>
+                    <span class="en-inline">ESG Reporting & Documentation Support</span>
+                  </h4>
+                  <p class="text-xs text-ink-mute font-medium leading-relaxed italic">
+                    <span class="zh-inline">「協助企業將永續選品轉化為可具體呈現的成果」</span>
+                    <span class="en-inline">"Turning premium selections into auditable ESG report achievements."</span>
+                  </p>
+                </div>
+                <div class="text-xs text-ink-sub leading-relaxed font-light space-y-2">
+                  <p>
+                    <span class="zh-inline">以學術級嚴謹數據為核心，協助企業完善年度永續審查指標：</span>
+                    <span class="en-inline">Academic-level rigour providing verifiable proofs for annual audits:</span>
+                  </p>
+                  <p class="border-l-2 border-orange-warm/30 pl-2 text-[11px] text-ink-mute space-y-1">
+                    • <span class="zh-inline">附 ESG 材質資料、環保標章、理念說明書與碳排說明</span>
+                      <span class="en-inline">Providing complete ESG certifications, ecolabels, and LCA reports</span><br>
+                    • <span class="zh-inline">協助撰寫可被引用的說明段落（提供整理引導）</span>
+                      <span class="en-inline">Assisting with structured, citable copy guidelines for your report</span><br>
+                    • <span class="zh-inline">與中山大學碳排中心合作，提供適用ESG報告的數據</span>
+                      <span class="en-inline">Scientifically backed by NSYSU carbon management center data</span>
+                  </p>
+                </div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-forest-brand/5 flex items-center justify-between text-[10px] text-ink-mute font-semibold tracking-wider">
+                <span><span class="zh-inline">合規永續盤查</span><span class="en-inline">AUDIT COMPLIANT</span></span>
+                <span class="text-orange-warm"><span class="zh-inline">中山大數據源</span><span class="en-inline">NSYSU SUPPORTED</span></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Part C: Premium Callout Quote footer stripe -->
+        <div class="bg-brand-bg p-8 md:p-12 rounded-3xl border border-forest-brand/10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <h4 class="font-serif font-bold text-forest-brand text-xl">
+              <span class="zh-inline">一份選品，應兼顧環境責任、品牌表述與價值</span>
+              <span class="en-inline">Curation that Balances Environmental Responsibility & Identity</span>
+            </h4>
+            <p class="text-xs text-ink-mute font-light">
+              <span class="zh-inline">善良品牌致力成為企業實踐永續的選品顧問與行動夥伴，從產品到推廣，從理念到影響。</span>
+              <span class="en-inline">Dedicated sustainable selection consultants assisting your enterprise from ideas to measurable impacts.</span>
+            </p>
+          </div>
+          <button onclick="openContactModal()" class="px-6 py-3.5 bg-[#355E3B] text-[#F8F5EF] hover:bg-g-deep hover:scale-105 active:scale-95 transition-all duration-300 text-xs font-semibold rounded-xl tracking-wider uppercase shadow-md flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="zh-inline">聯絡我們</span><span class="en-inline">Contact Us</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       CONTACT US MODAL OVERLAY
+       ══════════════════════════════════════ -->
+  <div id="contact-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-g-deep/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full border border-g-mist/20 shadow-2xl relative transform scale-95 transition-all duration-300" id="contact-modal-card">
+      
+      <!-- Close Button -->
+      <button onclick="closeContactModal()" class="absolute top-4 right-4 text-ink-mute hover:text-g-deep transition-colors focus:outline-none" aria-label="Close">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Form Container -->
+      <div id="contact-form-container" class="space-y-4">
+        <div class="space-y-1">
+          <h3 class="font-serif font-bold text-g-deep text-2xl">
+            <span class="zh-inline">聯絡我們</span><span class="en-inline">Contact Us</span>
+          </h3>
+          <p class="text-xs text-ink-mute">
+            <span class="zh-inline">留下您的資料，我們將有專員儘速與您聯繫。</span>
+            <span class="en-inline">Leave your details; our representative will contact you shortly.</span>
+          </p>
+        </div>
+
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-3 pt-2">
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-g-deep uppercase tracking-wider block">
+              <span class="zh-inline">姓名</span><span class="en-inline">Name</span>
+            </label>
+            <input type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-g-deep/10 bg-sand-bg/30 focus:border-g-soft focus:bg-white focus:ring-1 focus:ring-g-soft text-sm outline-none transition-all">
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-g-deep uppercase tracking-wider block">
+              <span class="zh-inline">電話</span><span class="en-inline">Phone</span>
+            </label>
+            <input type="tel" required class="w-full px-3.5 py-2.5 rounded-xl border border-g-deep/10 bg-sand-bg/30 focus:border-g-soft focus:bg-white focus:ring-1 focus:ring-g-soft text-sm outline-none transition-all">
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-g-deep uppercase tracking-wider block">
+              <span class="zh-inline">電子郵件</span><span class="en-inline">Email</span>
+            </label>
+            <input type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-g-deep/10 bg-sand-bg/30 focus:border-g-soft focus:bg-white focus:ring-1 focus:ring-g-soft text-sm outline-none transition-all">
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-g-deep uppercase tracking-wider block">
+              <span class="zh-inline">諮詢需求</span><span class="en-inline">Message</span>
+            </label>
+            <textarea rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-g-deep/10 bg-sand-bg/30 focus:border-g-soft focus:bg-white focus:ring-1 focus:ring-g-soft text-sm outline-none transition-all resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-[#355E3B] hover:bg-g-deep text-white font-semibold text-xs md:text-sm rounded-xl transition-all duration-200 mt-2 tracking-wider shadow-md">
+            <span class="zh-inline">送出聯絡資訊</span><span class="en-inline">Submit Details</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Container -->
+      <div id="contact-success-container" class="hidden text-center py-8 space-y-4">
+        <div class="w-16 h-16 bg-g-tint text-3xl flex items-center justify-center rounded-full mx-auto shadow-inner animate-bounce">
+          ✉️
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-serif font-bold text-g-deep text-xl">
+            <span class="zh-inline">感謝您的填寫！</span><span class="en-inline">Thank You!</span>
+          </h4>
+          <p class="text-xs text-ink-sub leading-relaxed">
+            <span class="zh-inline">您的聯絡資料已成功送出。<br>我們將會指派專員儘速與您聯繫，祝您順心！</span>
+            <span class="en-inline">Your details have been successfully submitted.<br>A representative will get back to you shortly.</span>
+          </p>
+        </div>
+        <button onclick="closeContactModal()" class="px-5 py-2.5 bg-g-deep text-white font-semibold text-xs rounded-xl hover:bg-g-mid transition-all duration-200 shadow-sm">
+          <span class="zh-inline">關閉</span><span class="en-inline">Close</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PREMIUM FOOTER STRIPE
+       ══════════════════════════════════════ -->
+  <footer class="flex-shrink-0 bg-sand-bg border-t border-g-deep/10 px-4 md:px-8 py-3 text-[10px] md:text-xs text-ink-mute flex flex-col md:flex-row items-center justify-between gap-2 relative z-50">
+    <div class="flex items-center gap-2">
+      <span class="font-serif font-bold text-g-deep">善良 Kindmade</span>
+      <span class="zh-inline">© 2026 善良與國立臺南大學版權所有</span>
+      <span class="en-inline">© 2026 Ji-Er-Hao & National University of Tainan. All Rights Reserved.</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="flex items-center gap-1 text-g-soft">
+        <span>🌿</span> <span class="zh-inline">中山大學碳排中心數據對接</span><span class="en-inline">NSYSU Carbon Verified</span>
+      </span>
+      <span class="flex items-center gap-1">
+        <svg class="w-3 h-3 text-g-soft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+        <span class="zh-inline">100% 可回收再生</span><span class="en-inline">100% Recyclable</span>
+      </span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     CORE CONTROLLER SCRIPTS
+     ══════════════════════════════════════ -->
+<script>
+  /* ══════════════════════════════════════
+     SPA PANEL CONTROL SYSTEM
+     ══════════════════════════════════════ */
+  let activePanelId = 'home';
+  const panels = {};
+  const navTabs = {};
+
+  document.querySelectorAll('.panel').forEach(el => {
+    panels[el.id.replace('panel-', '')] = el;
+  });
+
+  document.querySelectorAll('.nav-tab').forEach(el => {
+    navTabs[el.dataset.panel] = el;
+  });
+
+  function goPanel(id) {
+    if (activePanelId === id) return;
+    const prevPanel = panels[activePanelId];
+    const nextPanel = panels[id];
+    if (!prevPanel || !nextPanel) return;
+
+    // Transition out
+    prevPanel.classList.add('exit');
+    prevPanel.classList.remove('active');
+
+    // Transition in
+    requestAnimationFrame(() => {
+      nextPanel.classList.add('active');
+      nextPanel.classList.remove('exit');
+    });
+
+    setTimeout(() => {
+      prevPanel.classList.remove('exit');
+      prevPanel.scrollTop = 0;
+    }, 500);
+
+    // Update active tab visual classes
+    const activeTab = navTabs[activePanelId];
+    activeTab.classList.remove('active', 'bg-g-deep', 'text-white');
+    activeTab.classList.add('text-ink-sub', 'hover:bg-g-tint', 'hover:text-g-deep');
+    activeTab.setAttribute('aria-selected', 'false');
+
+    const nextTab = navTabs[id];
+    nextTab.classList.add('active', 'bg-g-deep', 'text-white');
+    nextTab.classList.remove('text-ink-sub', 'hover:bg-g-tint', 'hover:text-g-deep');
+    nextTab.setAttribute('aria-selected', 'true');
+
+    activePanelId = id;
+
+    // Custom view actions
+    if (id === 'journey') {
+      selectJourneyStep(currentJourneyStep);
+    } else if (id === 'data') {
+      updateCalculator();
+    } else if (id === 'quiz') {
+      initQuiz();
+    }
+  }
+
+  // Bind navigation triggers
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    t.addEventListener('click', () => goPanel(t.dataset.panel));
+  });
+
+  /* ══════════════════════════════════════
+     THREE.JS: INTERACTIVE 3D BOTTLE STUDIO (Drawn exactly as "水壺.jpg")
+     ══════════════════════════════════════ */
+  let scene, camera, renderer, bottleGroup, orbitControls;
+  let materialBottle, materialCap, materialStrap, materialCapRing;
+  let labelMesh, textureNUTN, textureKindmade;
+
+  function init3DStudio() {
+    const container = document.getElementById('canvas-3d-wrapper');
+    if (!container) return;
+
+    const width = container.clientWidth || 360;
+    const height = container.clientHeight || 450;
+
+    // 1. Create Scene
+    scene = new THREE.Scene();
+
+    // 2. Camera Setup
+    camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+    camera.position.set(0, 0.6, 5.0);
+
+    // 3. Renderer Setup with high quality antialias & transparent background
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height);
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    container.appendChild(renderer.domElement);
+
+    // 4. Orbit Controls (Restricted zoom and rotation to keep beautiful framing)
+    orbitControls = new THREE.OrbitControls(camera, renderer.domElement);
+    orbitControls.enableDamping = true;
+    orbitControls.dampingFactor = 0.05;
+    orbitControls.minDistance = 3.0;
+    orbitControls.maxDistance = 7.0;
+    orbitControls.enablePan = false;
+    orbitControls.maxPolarAngle = Math.PI / 1.7; // Avoid looking directly from straight underneath
+    orbitControls.minPolarAngle = Math.PI / 3;
+
+    // 5. Lighting Setup (Adding premium soft highlights and studio reflections)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambientLight);
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    mainLight.position.set(4, 10, 8);
+    scene.add(mainLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.85);
+    rimLight.position.set(-6, 4, -4);
+    scene.add(rimLight);
+
+    const softFillLight = new THREE.DirectionalLight(0xe8f2eb, 0.5);
+    softFillLight.position.set(0, -3, 3);
+    scene.add(softFillLight);
+
+    // 6. Generate Canvas Brand Textures (from "水壺.jpg")
+    generateLogoTextures();
+
+    // 7. Construct Procedural 3D Bottle Group
+    bottleGroup = new THREE.Group();
+
+    // 7a. Bottle Material: High-Transparency 100% Recycled Clear PET (As in "水壺.jpg")
+    materialBottle = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.08,
+      metalness: 0.05,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      transmission: 0.95, // Fully transparent bottle
+      opacity: 1.0,
+      transparent: true,
+      thickness: 0.6,
+      ior: 1.52 // Refractive index of standard high-grade plastic PET / glass
+    });
+
+    // 7b. Domed Cap Material
+    materialCap = new THREE.MeshStandardMaterial({
+      color: 0xF3A96C, // Matching Peach Orange by default
+      roughness: 0.45,
+      metalness: 0.15
+    });
+
+    // 7c. Collar Ring & Strap Loop Material
+    materialStrap = new THREE.MeshStandardMaterial({
+      color: 0xF3A96C, // Matching Orange cap strap by default
+      roughness: 0.5,
+      metalness: 0.1,
+      side: THREE.DoubleSide
+    });
+
+    // 7d. Construct Crystal Bottle Shape via Lathe (Rounded bottom corners & dome shoulders)
+    const bottlePoints = [];
+    // Bottom inner center
+    bottlePoints.push(new THREE.Vector2(0, -1.35));
+    // Curved bottom edge
+    for (let i = 0; i <= 8; i++) {
+      const angle = (i / 8) * (Math.PI / 2);
+      // r = 0.85, rounding radius = 0.15
+      bottlePoints.push(new THREE.Vector2(0.7 + 0.15 * Math.sin(angle), -1.35 + 0.15 * (1 - Math.cos(angle))));
+    }
+    // Cylindrical side
+    bottlePoints.push(new THREE.Vector2(0.85, -1.2));
+    bottlePoints.push(new THREE.Vector2(0.85, 0.9));
+    // Soft dome shoulder transition
+    for (let i = 0; i <= 8; i++) {
+      const angle = (i / 8) * (Math.PI / 2);
+      // transition from r=0.85 down to r=0.55, y=0.9 to y=1.1
+      bottlePoints.push(new THREE.Vector2(0.85 - 0.3 * Math.sin(angle), 0.9 + 0.2 * Math.sin(angle)));
+    }
+    // Wide Bottle Neck collar
+    bottlePoints.push(new THREE.Vector2(0.55, 1.15));
+    bottlePoints.push(new THREE.Vector2(0.55, 1.25));
+
+    const bottleBodyGeom = new THREE.LatheGeometry(bottlePoints, 48);
+    const bottleBodyMesh = new THREE.Mesh(bottleBodyGeom, materialBottle);
+    bottleGroup.add(bottleBodyMesh);
+
+    // 7e. Custom Brand Label Panel (Maps logo onto front 90 degrees only)
+    const labelGeom = new THREE.CylinderGeometry(0.86, 0.86, 1.4, 32, 1, true, -Math.PI/4, Math.PI/2);
+    const labelMat = new THREE.MeshBasicMaterial({
+      map: textureNUTN, // Start with NUTN logo mapped by default
+      transparent: true,
+      side: THREE.DoubleSide,
+      depthWrite: false, // Solves transparency overlay sorting artifacts
+      blending: THREE.NormalBlending
+    });
+    labelMesh = new THREE.Mesh(labelGeom, labelMat);
+    labelMesh.position.set(0, -0.1, 0);
+    bottleGroup.add(labelMesh);
+
+    // 7f. Cap Base Neck Ring
+    const capRingGeom = new THREE.CylinderGeometry(0.57, 0.57, 0.08, 32);
+    materialCapRing = new THREE.MeshStandardMaterial({
+      color: 0x222222, // Black plastic neck collar
+      roughness: 0.6,
+      metalness: 0.1
+    });
+    const capRingMesh = new THREE.Mesh(capRingGeom, materialCapRing);
+    capRingMesh.position.y = 1.14;
+    bottleGroup.add(capRingMesh);
+
+    // 7g. Domed Screw Cap (Sits tightly on top of neck collar)
+    const capPoints = [];
+    capPoints.push(new THREE.Vector2(0, 1.55));
+    for (let i = 0; i <= 8; i++) {
+      const angle = (i / 8) * (Math.PI / 2);
+      // Dome cap r=0.57, height from 1.25 to 1.55
+      capPoints.push(new THREE.Vector2(0.42 * Math.sin(angle), 1.55 - 0.15 * (1 - Math.cos(angle))));
+    }
+    capPoints.push(new THREE.Vector2(0.57, 1.4));
+    capPoints.push(new THREE.Vector2(0.57, 1.25));
+    capPoints.push(new THREE.Vector2(0.54, 1.25));
+
+    const capGeom = new THREE.LatheGeometry(capPoints, 48);
+    const capMesh = new THREE.Mesh(capGeom, materialCap);
+    bottleGroup.add(capMesh);
+
+    // 7h. One-piece Carrying Strap Loop (Large curving loop as in "水壺.jpg")
+    const splinePoints = [
+      new THREE.Vector3(0, 1.25, 0.52),    // Start collar link ring
+      new THREE.Vector3(0, 1.34, 0.95),    // Curve outwards
+      new THREE.Vector3(0, 1.55, 1.35),    // Upper peak
+      new THREE.Vector3(0, 1.72, 1.15),    // Top arc bending inwards
+      new THREE.Vector3(0, 1.62, 0.55),    // Loop curve inside cap
+      new THREE.Vector3(0, 1.50, 0.20)     // Final attach to dome top side
+    ];
+    const strapPath = new THREE.CatmullRomCurve3(splinePoints);
+
+    const strapShape = new THREE.Shape();
+    strapShape.moveTo(-0.11, -0.015);
+    strapShape.lineTo(0.11, -0.015);
+    strapShape.lineTo(0.11, 0.015);
+    strapShape.lineTo(-0.11, 0.015);
+    strapShape.closePath();
+
+    const extrudeSettings = {
+      steps: 48,
+      bevelEnabled: false,
+      extrudePath: strapPath
+    };
+
+    const strapGeom = new THREE.ExtrudeGeometry(strapShape, extrudeSettings);
+    const strapMesh = new THREE.Mesh(strapGeom, materialStrap);
+    bottleGroup.add(strapMesh);
+
+    bottleGroup.position.y = -0.15;
+    scene.add(bottleGroup);
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w && h) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    });
+    resizeObserver.observe(container);
+
+    animate3D();
+  }
+
+  function animate3D() {
+    requestAnimationFrame(animate3D);
+
+    if (bottleGroup) {
+      bottleGroup.rotation.y += 0.0055;
+    }
+
+    if (orbitControls) {
+      orbitControls.update();
+    }
+
+    if (renderer && scene && camera) {
+      renderer.render(scene, camera);
+    }
+  }
+
+  function generateLogoTextures() {
+    // 1. National University of Tainan (NUTN) crest + text
+    const canvasNUTN = document.createElement('canvas');
+    canvasNUTN.width = 512;
+    canvasNUTN.height = 512;
+    const ctxN = canvasNUTN.getContext('2d');
+    ctxN.clearRect(0, 0, 512, 512);
+
+    ctxN.save();
+    ctxN.strokeStyle = '#2D5A3D';
+    ctxN.lineWidth = 4;
+    ctxN.strokeRect(32, 216, 74, 74);
+    ctxN.fillStyle = '#C8913A';
+    ctxN.fillRect(44, 228, 50, 50);
+    ctxN.fillStyle = '#1E3D2A';
+    ctxN.beginPath();
+    ctxN.arc(69, 253, 14, 0, Math.PI * 2);
+    ctxN.fill();
+    ctxN.fillStyle = '#FFFFFF';
+    ctxN.fillRect(66, 245, 6, 16);
+    ctxN.fillRect(61, 250, 16, 6);
+
+    ctxN.fillStyle = '#1A1A18';
+    ctxN.font = 'bold 36px "Noto Serif TC", serif';
+    ctxN.fillText('國立臺南大學', 124, 252);
+    ctxN.font = '500 13px "Noto Sans TC", sans-serif';
+    ctxN.letterSpacing = "1.5px";
+    ctxN.fillText('National University of Tainan', 124, 278);
+    ctxN.restore();
+
+    textureNUTN = new THREE.CanvasTexture(canvasNUTN);
+    textureNUTN.minFilter = THREE.LinearFilter;
+    textureNUTN.needsUpdate = true;
+
+    // 2. Kindmade Brand Logo ("善良 Kindmade_tw" text)
+    const canvasKind = document.createElement('canvas');
+    canvasKind.width = 512;
+    canvasKind.height = 512;
+    const ctxK = canvasKind.getContext('2d');
+    ctxK.clearRect(0, 0, 512, 512);
+
+    ctxK.save();
+    ctxK.textAlign = 'center';
+    ctxK.fillStyle = '#1E3D2A'; 
+    ctxK.font = '700 86px "Noto Serif TC", serif';
+    ctxK.letterSpacing = "4px";
+    ctxK.fillText('善良', 256, 245);
+    ctxK.fillStyle = '#1A1A18';
+    ctxK.font = '500 21px "Noto Sans TC", sans-serif';
+    ctxK.letterSpacing = "2px";
+    ctxK.fillText('Kindmade_tw', 256, 290);
+    ctxK.restore();
+
+    textureKindmade = new THREE.CanvasTexture(canvasKind);
+    textureKindmade.minFilter = THREE.LinearFilter;
+    textureKindmade.needsUpdate = true;
+  }
+
+  function changeBottleColor(hexColor) {
+    const colorInt = parseInt(hexColor.replace('#', '0x'), 16);
+    
+    if (materialCap) materialCap.color.setHex(colorInt);
+    if (materialStrap) materialStrap.color.setHex(colorInt);
+
+    if (materialCapRing) {
+      if (hexColor === '#262626') {
+        materialCapRing.color.setHex(0x111111);
+      } else {
+        materialCapRing.color.setHex(0x222222);
+      }
+    }
+
+    if (labelMesh && labelMesh.material) {
+      if (hexColor === '#F3A96C' || hexColor === '#203A60') {
+        labelMesh.material.map = textureNUTN;
+      } else {
+        labelMesh.material.map = textureKindmade;
+      }
+      labelMesh.material.needsUpdate = true;
+    }
+
+    document.querySelectorAll('.color-btn').forEach(btn => {
+      btn.classList.remove('ring-2', 'ring-offset-2', 'scale-110');
+    });
+    const targetBtn = Array.from(document.querySelectorAll('.color-btn')).find(b => {
+      return b.getAttribute('aria-label').toLowerCase().includes(hexColor.toLowerCase()) || 
+             (hexColor === '#F3A96C' && b.getAttribute('aria-label') === 'Peach Orange') ||
+             (hexColor === '#262626' && b.getAttribute('aria-label') === 'Obsidian Black') ||
+             (hexColor === '#2D5A3D' && b.getAttribute('aria-label') === 'Forest Green') ||
+             (hexColor === '#203A60' && b.getAttribute('aria-label') === 'Ocean Blue');
+    });
+    if (targetBtn) {
+      targetBtn.classList.add('ring-2', 'ring-offset-2', 'scale-110');
+    }
+  }
+
+  /* ══════════════════════════════════════
+     INTERACTIVE 5-STEP LIFECYCLE (JOURNEY) - DATA RESTORED
+     ══════════════════════════════════════ */
+  let currentJourneyStep = 1;
+
+  const journeyData = {
+    1: {
+      emoji: "🔍",
+      zh_title: "採集與篩選 (Collect & Sort)",
+      en_title: "Waste Collection & Advanced Sorting",
+      zh_desc: "這件產品故事的開端是人類大地的遺憾。善良與在地流域回收點、都市回收網絡深度合作。將透明、乾淨的單次性 PET 寶特瓶進行系統化回收，將這些以往面臨被送入焚化爐或沖入海洋的資源拯救回來。一公斤再生 PET 原料大約可以回收 60 隻市售一次性寶特瓶。",
+      en_desc: "Every journey begins with correcting our collective mistakes. We partner with marine-cleanup channels and sorting points across Taiwan to rescue raw transparent PET bottles. Saving these bottles prevents dangerous ocean drift and incinerator toxicity. Each 1 kg of rPET pelletized saves roughly 60 single-use water bottles.",
+      stat_zh: "♻️ 原料來源：台灣本島回收瓶",
+      stat_en: "♻️ Sourced: Island-wide domestic recycled stream"
+    },
+    2: {
+      emoji: "🛁",
+      zh_title: "極致去汙洗禮 (Purification)",
+      en_title: "Eco-Friendly Deep Cleaning",
+      zh_desc: "採集回來的瓶子，必須進行剝標籤、瓶蓋與墊圈剔除的過程。接著送入高速摩擦清洗機中進行數道潔淨去污。我們在清洗製程中引入 100% 水循環回收系統與中性環保清洗劑，不對當地地下水產生化學汙染，且經精密高溫高壓清洗，確保徹底瓦解油脂與附著雜質。",
+      en_desc: "Collected materials undergo high-speed label peeling, cap separation, and multiple stages of deep frictional sanitation. Using closed-loop water treatment and mild biodegradable detergents, our high-temperature wash eliminates toxic residual compounds without microplastic leakage into groundwater.",
+      stat_zh: "🌊 潔淨耗水：節省 45% 製程水",
+      stat_en: "🌊 Efficiency: 45% process water saved via circular filters"
+    },
+    3: {
+      emoji: "✂️",
+      zh_title: "物理微觀破碎 (Flaking Process)",
+      en_title: "Advanced Micro-Crushing",
+      zh_desc: "乾燥後的瓶身送入合金重型破碎機。在極高轉速下將固體塑料粉碎成直徑 6~12mm 均勻的『瓶片 Flakes』。物理破碎能確保高分子聚合物的鏈條完整度，避免在熔化前產生高溫劣化。這時，還會利用重力懸浮技術再次過濾任何殘留的不同密度瓶蓋碎渣（如PP、PE等）。",
+      en_desc: "Dried bottle frameworks are ground into ultra-precise 6-12mm rPET flakes. Micro-flaking ensures uniform heating and structural cohesion later on, bypassing premature physical degradation. Gravity-suspension technology is activated here to strain different polymer types like PP and PE cap remains.",
+      stat_zh: "🔬 檢驗精度：0% 異質異物檢出",
+      stat_en: "🔬 Cleanliness: 0% foreign material detected"
+    },
+    4: {
+      emoji: "🔥",
+      zh_title: "高溫熔融與造粒 (Pelletizing Resins)",
+      en_title: "Thermal Melting & Extrusion",
+      zh_desc: "高純度的 PET 瓶片送入高精密擠出機。經過 260~280°C 的溫和高溫將其熔融，並在超過 50 層的微米級濾網下進行連續過濾。拉出條狀的透明塑料，隨即冷凝並切粒為半透明晶瑩的『再生聚酯晶粒 rPET Pellets』。這是可以百分百進入再吹塑或再抽紗的無毒安全綠色塑料。",
+      en_desc: "Pure rPET flakes enter deep thermal extruders. At fine-tuned temperatures of 260-280°C, the liquid polymer is pushed through a 50-ply micro-mesh filter before being extruded into continuous cooling strands. These are sliced into crystalline rPET pellets—the standard, safe, food-grade green polymer.",
+      stat_zh: "⚡ 能耗減少：較原生料少 79% 石油提煉能耗",
+      stat_en: "⚡ Energy: Bypasses crude oil refining entirely, saving 79% power"
+    },
+    5: {
+      emoji: "🥤",
+      zh_title: "新生與南大永續攜手 (Rebirth & Campus)",
+      en_title: "Campus Rebirth & Daily Utility",
+      zh_desc: "最終，再生晶粒被拉製成水壺提帶、瓶身配件。並送到庇護工場，由心路庇護工場夥伴完成最後精緻的加工組裝，成為您手中的這只水壺。在國立臺南大學校園與日常生活中發光發熱。每多使用一天，這個世界就少了一分塑料污染，這正是數位產品履歷想要與您共享的環境善意。",
+      en_desc: "Crystalline rPET is drawn into comfortable handle fibers and protective sleeves. Assembled and finished with love by local social welfare sheltered partners, it emerges as your companion bottle. On the National University of Tainan campus and in your hands, it represents a visible proof of SDGS 12.",
+      stat_zh: "💚 社會責任：庇護工場 100% 安定照護",
+      stat_en: "💚 Social: Supports local sheltered job placement"
+    }
+  };
+
+  function selectJourneyStep(stepNumber) {
+    currentJourneyStep = stepNumber;
+    
+    document.querySelectorAll('.journey-btn').forEach(btn => {
+      btn.classList.remove('active-journey', 'bg-g-deep', 'text-white', 'shadow-md');
+      btn.classList.add('text-ink-sub', 'hover:bg-white/40');
+      
+      const numSpan = btn.querySelector('span');
+      if (numSpan) {
+        numSpan.classList.remove('bg-g-deep', 'text-white');
+        numSpan.classList.add('bg-g-mist', 'text-g-deep');
+      }
+    });
+
+    const activeBtn = document.getElementById(`j-step-${stepNumber}`);
+    if (activeBtn) {
+      activeBtn.classList.add('active-journey', 'bg-g-deep', 'text-white', 'shadow-md');
+      activeBtn.classList.remove('text-ink-sub', 'hover:bg-white/40');
+      
+      const numSpan = activeBtn.querySelector('span');
+      if (numSpan) {
+        numSpan.classList.remove('bg-g-mist', 'text-g-deep');
+        numSpan.classList.add('bg-white', 'text-g-deep');
+      }
+    }
+
+    const stepObj = journeyData[stepNumber];
+    const wrapper = document.getElementById('journey-card-content');
+    if (!wrapper || !stepObj) return;
+
+    wrapper.innerHTML = `
+      <div class="flex items-center gap-3">
+        <div class="w-14 h-14 bg-g-tint text-3xl flex items-center justify-center rounded-2xl flex-shrink-0">
+          ${stepObj.emoji}
+        </div>
+        <div>
+          <span class="text-[10px] text-amber-primary uppercase tracking-widest font-bold">
+            <span class="zh-inline">核心步驟 ${stepNumber}</span><span class="en-inline">Core Step ${stepNumber}</span>
+          </span>
+          <h3 class="font-serif font-bold text-g-deep text-lg md:text-xl">
+            <span class="zh-content">${stepObj.zh_title}</span>
+            <span class="en-content">${stepObj.en_title}</span>
+          </h3>
+        </div>
+      </div>
+      
+      <p class="text-ink-sub text-sm leading-relaxed pt-2">
+        <span class="zh-content">${stepObj.zh_desc}</span>
+        <span class="en-content">${stepObj.en_desc}</span>
+      </p>
+
+      <div class="mt-4 bg-g-tint/60 px-4 py-2.5 rounded-xl border-l-4 border-g-deep flex items-center justify-between text-xs font-semibold text-g-deep">
+        <span class="zh-content">${stepObj.stat_zh}</span>
+        <span class="en-content">${stepObj.stat_en}</span>
+        <span>Verified ✔</span>
+      </div>
+    `;
+  }
+
+  /* ══════════════════════════════════════
+     DYNAMIC ECO-IMPACT FOOTPRINT CALCULATOR
+     ══════════════════════════════════════ */
+  function updateCalculator() {
+    const daysVal = parseInt(document.getElementById('input-days').value, 10);
+    const monthsVal = parseInt(document.getElementById('input-months').value, 10);
+
+    document.getElementById('val-days').textContent = daysVal;
+    document.getElementById('val-months').textContent = monthsVal;
+
+    const totalDays = (monthsVal * 30.4) * (daysVal / 7);
+    const bottlesAvoided = Math.round(totalDays * 1.2);
+    const carbonSaved = (bottlesAvoided * 0.08).toFixed(1);
+    
+    const treeAbsorptionDays = Math.round(parseFloat(carbonSaved) / (22 / 365));
+
+    document.getElementById('res-bottles').textContent = bottlesAvoided;
+    document.getElementById('res-carbon').textContent = carbonSaved;
+    document.getElementById('res-tree').textContent = treeAbsorptionDays;
+    document.getElementById('res-tree-en').textContent = treeAbsorptionDays;
+  }
+
+  /* ══════════════════════════════════════
+     INTERACTIVE ESG ACCORDION CONTROL
+     ══════════════════════════════════════ */
+  function toggleAccordion(activeKey) {
+    const keys = ['env', 'soc', 'gov'];
+    keys.forEach(k => {
+      const el = document.getElementById(`content-${k}`);
+      const arrow = document.getElementById(`arrow-${k}`);
+      const card = document.getElementById(`accordion-${k}`);
+
+      if (k === activeKey) {
+        if (el.classList.contains('hidden')) {
+          el.classList.remove('hidden');
+          arrow.classList.add('rotate-180');
+          card.classList.add('ring-2', 'ring-g-soft/40');
+        } else {
+          el.classList.add('hidden');
+          arrow.classList.remove('rotate-180');
+          card.classList.remove('ring-2', 'ring-g-soft/40');
+        }
+      } else {
+        el.classList.add('hidden');
+        arrow.classList.remove('rotate-180');
+        card.classList.remove('ring-2', 'ring-g-soft/40');
+      }
+    });
+  }
+
+  /* ══════════════════════════════════════
+     ECO TRIVIA QUIZ GAME SYSTEM - DATA RESTORED
+     ══════════════════════════════════════ */
+  let currentQuestionIndex = 0;
+  let correctAnswersCount = 0;
+  let quizIsLocked = false; 
+
+  const quizData = [
+    {
+      zh_q: "1. 原生塑料 (Virgin Plastics) 與 rPET 再生料相比，最大的區別是什麼？",
+      en_q: "1. What is the fundamental raw material difference of rPET vs. Virgin PET?",
+      options: [
+        { zh: "原生料是用回收衣物紡織抽紗製成", en: "Virgin PET is spun from reclaimed garments", correct: false },
+        { zh: "原生料是提煉未使用的化石原油製成，製造能耗高得多", en: "Virgin PET relies on refining fossil crude oil with high energy footprint", correct: true },
+        { zh: "再生料完全由木屑或澱粉分解而來", en: "rPET is strictly bio-based from starch", correct: false }
+      ]
+    },
+    {
+      zh_q: "2. 在廢棄 PET 水瓶進入循環再製前，哪道程序能確保不同材質的瓶蓋不混入熔解管道？",
+      en_q: "2. How are different polymer caps isolated from rPET bottle streams?",
+      options: [
+        { zh: "利用純手工將每個微小的塑料顆粒捏碎分類", en: "Squeezed and selected by hand", correct: false },
+        { zh: "利用物理比重懸浮技術（瓶蓋浮於水，瓶身PET下沉）", en: "Density water flotation (flotation logic)", correct: true },
+        { zh: "利用磁力感應吸引塑料", en: "Magnetic field alignment", correct: false }
+      ]
+    },
+    {
+      zh_q: "3. 重複攜帶水壺（而不是重複購買超商單次瓶），是為了貫徹何種國際永續原則？",
+      en_q: "3. Keeping a reusable bottle aligns most with which circular policy?",
+      options: [
+        { zh: "SDG 12 負責任消費與生產（源頭減量 Reduce）", en: "SDG 12: Responsible Consumption (Reduce)", correct: true },
+        { zh: "SDG 15 陸地生態保全（增加種植杉樹）", en: "SDG 15: Life on Land", correct: false },
+        { zh: "SDG 7 潔淨能源發電", en: "SDG 7: Affordable and Clean Energy", correct: false }
+      ]
+    }
+  ];
+
+  function initQuiz() {
+    currentQuestionIndex = 0;
+    correctAnswersCount = 0;
+    quizIsLocked = false;
+    
+    document.getElementById('quiz-question-box').classList.remove('hidden');
+    document.getElementById('quiz-result-box').classList.add('hidden');
+    document.getElementById('quiz-failed-box').classList.add('hidden');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const qObj = quizData[currentQuestionIndex];
+    if (!qObj) return;
+
+    quizIsLocked = false;
+    const numVal = currentQuestionIndex + 1;
+    document.getElementById('quiz-num').textContent = numVal;
+    if (document.getElementById('quiz-num-zh')) {
+      document.getElementById('quiz-num-zh').textContent = numVal;
+    }
+
+    const textWrapper = document.getElementById('quiz-question-text');
+    textWrapper.innerHTML = `
+      <span class="zh-content">${qObj.zh_q}</span>
+      <span class="en-content">${qObj.en_q}</span>
+    `;
+
+    const optBox = document.getElementById('quiz-options-box');
+    optBox.innerHTML = '';
+
+    qObj.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = "quiz-opt-btn w-full text-left p-4 rounded-xl border border-g-deep/10 bg-sand-bg/40 hover:bg-g-tint hover:border-g-mist text-xs font-medium text-ink-sub transition-all duration-200 outline-none";
+      btn.innerHTML = `
+        <span class="zh-content">${opt.zh}</span>
+        <span class="en-content">${opt.en}</span>
+      `;
+      btn.onclick = () => submitAnswer(idx, opt.correct);
+      optBox.appendChild(btn);
+    });
+  }
+
+  function submitAnswer(selectedIndex, isCorrect) {
+    if (quizIsLocked) return;
+    quizIsLocked = true;
+
+    const qObj = quizData[currentQuestionIndex];
+    const optButtons = document.querySelectorAll('.quiz-opt-btn');
+
+    qObj.options.forEach((opt, idx) => {
+      const btn = optButtons[idx];
+      btn.disabled = true; 
+
+      if (opt.correct) {
+        btn.classList.remove('bg-sand-bg/40', 'hover:bg-g-tint');
+        btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'font-semibold');
+      } else if (idx === selectedIndex && !isCorrect) {
+        btn.classList.remove('bg-sand-bg/40', 'hover:bg-g-tint');
+        btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800', 'font-semibold');
+      }
+    });
+
+    if (isCorrect) {
+      correctAnswersCount++;
+    }
+
+    setTimeout(() => {
+      if (currentQuestionIndex < quizData.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        document.getElementById('quiz-question-box').classList.add('hidden');
+        
+        if (correctAnswersCount === 3) {
+          document.getElementById('quiz-result-box').classList.remove('hidden');
+          document.getElementById('quiz-failed-box').classList.add('hidden');
+        } else {
+          document.getElementById('failed-score').textContent = correctAnswersCount;
+          document.getElementById('failed-score-en').textContent = correctAnswersCount;
+          document.getElementById('quiz-failed-box').classList.remove('hidden');
+          document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+      }
+    }, 1500);
+  }
+
+  function resetQuiz() {
+    initQuiz();
+  }
+
+  /* ══════════════════════════════════════
+     CONTACT MODAL LOGIC
+     ══════════════════════════════════════ */
+  function openContactModal() {
+    const modal = document.getElementById('contact-modal');
+    const card = document.getElementById('contact-modal-card');
+    if (!modal || !card) return;
+
+    document.getElementById('contact-form').reset();
+    document.getElementById('contact-form-container').classList.remove('hidden');
+    document.getElementById('contact-success-container').classList.add('hidden');
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    card.classList.remove('scale-95');
+    card.classList.add('scale-100');
+  }
+
+  function closeContactModal() {
+    const modal = document.getElementById('contact-modal');
+    const card = document.getElementById('contact-modal-card');
+    if (!modal || !card) return;
+
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    card.classList.remove('scale-100');
+    card.classList.add('scale-95');
+  }
+
+  function handleContactSubmit(event) {
+    event.preventDefault();
+    document.getElementById('contact-form-container').classList.add('hidden');
+    document.getElementById('contact-success-container').classList.remove('hidden');
+  }
+
+  /* ══════════════════════════════════════
+     GLOBAL LANGUAGE SWITCHER
+     ══════════════════════════════════════ */
+  function setLang(lang) {
+    document.body.classList.toggle('lang-en', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('bg-white', lang === 'zh');
+    document.getElementById('btn-zh').classList.toggle('shadow-sm', lang === 'zh');
+    document.getElementById('btn-zh').classList.toggle('text-g-deep', lang === 'zh');
+    document.getElementById('btn-zh').classList.toggle('text-ink-mute', lang === 'en');
+    
+    document.getElementById('btn-en').classList.toggle('bg-white', lang === 'en');
+    document.getElementById('btn-en').classList.toggle('shadow-sm', lang === 'en');
+    document.getElementById('btn-en').classList.toggle('text-g-deep', lang === 'en');
+    document.getElementById('btn-en').classList.toggle('text-ink-mute', lang === 'zh');
+    
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
+  }
+
+  /* ══════════════════════════════════════
+     WINDOW INITIALIZATION ONLOAD
+     ══════════════════════════════════════ */
+  window.onload = function() {
+    init3DStudio();
+    selectJourneyStep(1);
+    updateCalculator();
+    initQuiz();
+  };
+</script>
+</body>
+</html>
